@@ -1,0 +1,99 @@
+@reference "./app.css";
+
+.katalog-heading {
+    @apply bg-[#EFF3F6] py-8;
+}
+.breadcrumb {
+    @apply text-sm text-slate-500 mb-3;
+}
+.breadcrumb a {
+    @apply hover:text-slate-700 transition;
+}
+.breadcrumb-current {
+    @apply text-slate-900 font-semibold;
+}
+.katalog-title {
+    @apply text-2xl md:text-3xl font-extrabold text-slate-900;
+}
+
+.katalog-section {
+    @apply bg-[#F8F8F5] py-10;
+}
+
+.filter-sidebar {
+    @apply bg-white border border-slate-100 rounded-2xl p-5;
+}
+.filter-block {
+    @apply pb-5 mb-5 border-b border-slate-100;
+}
+.filter-block-last {
+    @apply border-b-0 mb-0 pb-0;
+}
+.filter-title {
+    @apply font-bold text-slate-900 mb-3 text-sm;
+}
+.filter-item {
+    @apply flex items-center gap-2 text-sm text-slate-600 cursor-pointer;
+}
+.filter-item input[type="radio"],
+.filter-item input[type="checkbox"] {
+    accent-color: #576898;
+    width: 14px;
+    height: 14px;
+}
+.price-range {
+    @apply w-full;
+    accent-color: #576898;
+}
+
+.star-filled {
+    @apply text-amber-500;
+}
+.star-empty {
+    @apply text-slate-300;
+}
+
+.toolbar {
+    @apply flex items-center justify-between gap-3 mb-5 flex-wrap;
+}
+.search-box {
+    @apply flex-1 min-w-[220px] flex items-center gap-2 bg-white border border-slate-200 rounded-lg px-3 py-2.5;
+}
+.search-input {
+    @apply w-full text-sm outline-none bg-transparent text-slate-700;
+}
+.sort-select {
+    @apply flex items-center gap-2 text-sm text-slate-500 whitespace-nowrap;
+}
+.sort-control {
+    @apply border border-slate-200 rounded-lg px-3 py-1.5 font-semibold text-slate-700 bg-white text-sm;
+}
+
+.katalog-product-card {
+    @apply bg-white rounded-2xl overflow-hidden border border-slate-100;
+}
+.katalog-product-image {
+    @apply w-full h-40 object-cover;
+}
+.katalog-product-name {
+    @apply font-semibold text-slate-900 mb-1 text-sm;
+}
+.katalog-product-price {
+    @apply font-bold text-slate-900 mb-2 text-sm;
+}
+.katalog-product-rating {
+    @apply text-xs mb-3;
+}
+.btn-produk {
+    @apply w-full border border-slate-300 rounded-lg py-1.5 text-sm font-medium hover:bg-slate-50 transition;
+}
+
+.pagination {
+    @apply flex items-center justify-center gap-2 mt-8;
+}
+.pagination-link {
+    @apply w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition;
+}
+.pagination-link-active {
+    @apply bg-[#576898] border-[#576898] text-white hover:bg-[#495782];
+}

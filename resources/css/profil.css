@@ -1,0 +1,112 @@
+@reference "./app.css";
+
+.profil-section {
+    @apply bg-[#F8F8F5] py-10;
+}
+
+.alert-success {
+    @apply bg-emerald-50 text-emerald-600 text-sm rounded-lg p-3 mb-5;
+}
+.alert-error {
+    @apply bg-red-50 text-red-600 text-sm rounded-lg p-3;
+}
+
+/* ---------- header card ---------- */
+.profil-header-card {
+    @apply bg-white border border-slate-100 rounded-2xl p-6 flex items-center justify-between flex-wrap gap-4;
+}
+.profil-avatar {
+    @apply w-16 h-16 rounded-full overflow-hidden bg-[#576898] text-white flex items-center justify-center text-xl font-bold shrink-0;
+}
+.profil-avatar img {
+    @apply w-full h-full object-cover;
+}
+.profil-avatar-lg {
+    @apply w-24 h-24 text-3xl;
+}
+.profil-name {
+    @apply text-lg font-bold text-slate-900;
+}
+.profil-meta {
+    @apply text-sm text-slate-500 mt-0.5;
+}
+.btn-edit-profil {
+    @apply bg-[#576898] hover:bg-[#495782] text-white font-medium px-5 py-2.5 rounded-lg transition text-sm;
+}
+
+/* ---------- kartu umum ---------- */
+.profil-card {
+    @apply bg-white border border-slate-100 rounded-2xl p-5;
+}
+.profil-card-title {
+    @apply font-bold text-slate-900 mb-4 text-base;
+}
+
+/* ---------- info read-only ---------- */
+.info-row {
+    @apply flex flex-col gap-1 pb-4 mb-4 border-b border-slate-100;
+}
+.info-row-last {
+    @apply border-b-0 mb-0 pb-0;
+}
+.info-label {
+    @apply text-xs text-slate-400;
+}
+.info-value {
+    @apply text-sm text-slate-800 font-medium;
+}
+
+/* ---------- tabel riwayat ---------- */
+.riwayat-table {
+    @apply w-full text-sm;
+}
+.riwayat-table thead {
+    @apply bg-[#F8F8F5] text-slate-500 text-xs uppercase;
+}
+.riwayat-table th {
+    @apply text-left font-semibold px-4 py-3 whitespace-nowrap;
+}
+.riwayat-table td {
+    @apply px-4 py-3 border-t border-slate-100 align-middle whitespace-nowrap;
+}
+.status-badge {
+    @apply inline-block px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-500;
+}
+.status-selesai {
+    @apply bg-green-50 text-green-600;
+}
+.status-diproses {
+    @apply bg-amber-50 text-amber-600;
+}
+.status-dibatalkan {
+    @apply bg-red-50 text-red-500;
+}
+
+/* ---------- edit profil ---------- */
+.profil-edit-title {
+    @apply text-xl font-extrabold text-slate-900 my-5;
+}
+.back-link {
+    @apply inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-900;
+}
+.upload-label {
+    @apply block text-sm font-medium text-[#576898] cursor-pointer;
+}
+.upload-input {
+    @apply w-full text-xs text-slate-400 mt-2;
+}
+.form-label {
+    @apply block text-sm font-medium text-slate-700 mb-1.5;
+}
+.form-input {
+    @apply w-full border border-slate-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#576898];
+}
+.btn-submit {
+    @apply w-full bg-[#576898] hover:bg-[#495782] text-white font-medium py-2.5 rounded-lg transition text-sm;
+}
+.btn-terapkan {
+    @apply border border-slate-300 rounded-lg px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition;
+}
+.btn-logout {
+    @apply border border-red-200 text-red-500 hover:bg-red-50 font-medium px-5 py-2.5 rounded-lg transition text-sm;
+}

@@ -1,0 +1,80 @@
+@reference "./app.css";
+
+.hero-section {
+    @apply bg-[#EFF3F6];
+}
+.hero-badge {
+    @apply inline-block bg-white text-[#576898] text-xs font-semibold tracking-wide px-3 py-1 rounded-full border border-[#e2e7f0] mb-4;
+}
+.hero-title {
+    @apply text-3xl md:text-4xl font-extrabold leading-tight text-slate-900 mb-4;
+}
+.hero-text {
+    @apply text-slate-500 mb-6 max-w-md leading-relaxed text-sm;
+}
+.btn-primary {
+    @apply bg-[#576898] hover:bg-[#495782] text-white font-medium px-5 py-2.5 rounded-lg transition text-sm;
+}
+.btn-outline {
+    @apply border border-slate-300 hover:bg-white text-slate-700 font-medium px-5 py-2.5 rounded-lg transition text-sm;
+}
+.hero-image {
+    @apply rounded-2xl overflow-hidden shadow-xl;
+}
+
+.layanan-section {
+    @apply bg-[#F8F8F5] py-16;
+}
+.section-label {
+    @apply text-[#576898] text-sm font-semibold tracking-wide mb-2;
+}
+.section-title {
+    @apply text-2xl md:text-3xl font-extrabold text-slate-900;
+}
+.layanan-card {
+    @apply border border-slate-100 rounded-2xl p-6 hover:shadow-md transition;
+}
+.layanan-icon {
+    @apply w-11 h-11 rounded-lg bg-[#e2e7f0] text-[#576898] flex items-center justify-center mb-4 text-lg;
+}
+.layanan-card-title {
+    @apply font-bold text-base text-slate-900 mb-2;
+}
+.layanan-card-text {
+    @apply text-slate-500 text-sm leading-relaxed;
+}
+
+.produk-section {
+    @apply bg-[#EFF3F6] py-16;
+}
+.produk-card {
+    @apply bg-white rounded-2xl overflow-hidden border border-slate-100;
+}
+.produk-image {
+    @apply w-full h-40 object-cover;
+}
+.produk-name {
+    @apply font-semibold text-slate-900 mb-1 text-sm;
+}
+.produk-price {
+    @apply font-bold text-slate-900 mb-2 text-sm;
+}
+.produk-rating {
+    @apply text-xs text-amber-500 mb-3;
+}
+.btn-produk {
+    @apply w-full border border-slate-300 rounded-lg py-1.5 text-sm font-medium hover:bg-slate-50 transition;
+}
+
+.tentang-section {
+    @apply bg-[#EFF3F6] py-16;
+}
+.tentang-image {
+    @apply rounded-2xl overflow-hidden shadow-lg;
+}
+.stat-number {
+    @apply text-2xl font-extrabold text-slate-900;
+}
+.stat-label {
+    @apply text-slate-500 text-sm mt-1;
+}

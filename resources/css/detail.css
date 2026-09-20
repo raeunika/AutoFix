@@ -1,0 +1,124 @@
+@reference "./app.css";
+
+.detail-page {
+    @apply bg-[#F8F8F5];
+}
+
+.breadcrumb {
+    @apply text-sm text-slate-500;
+}
+.breadcrumb a {
+    @apply hover:text-slate-700 transition;
+}
+.breadcrumb-current {
+    @apply text-slate-900 font-semibold;
+}
+
+/* ---------- galeri gambar ---------- */
+.detail-image-main {
+    @apply bg-white border border-slate-100 rounded-2xl overflow-hidden aspect-square flex items-center justify-center;
+}
+.detail-image-main img {
+    @apply w-full h-full object-cover;
+}
+.detail-thumbnails {
+    @apply grid grid-cols-4 gap-3 mt-3;
+}
+.detail-thumb {
+    @apply border-2 border-transparent rounded-xl overflow-hidden bg-white aspect-square;
+}
+.detail-thumb img {
+    @apply w-full h-full object-cover;
+}
+.detail-thumb-active {
+    @apply border-[#576898];
+}
+
+/* ---------- info produk ---------- */
+.detail-title {
+    @apply text-2xl md:text-3xl font-extrabold text-slate-900 mb-3;
+}
+.detail-meta {
+    @apply flex items-center gap-4 mb-4 flex-wrap;
+}
+.detail-rating {
+    @apply flex items-center gap-1 text-sm;
+}
+.star-filled {
+    @apply text-amber-500;
+}
+.star-empty {
+    @apply text-slate-300;
+}
+.stok-badge {
+    @apply text-xs font-semibold px-3 py-1 rounded-full;
+}
+.stok-tersedia {
+    @apply bg-emerald-50 text-emerald-600;
+}
+.stok-habis {
+    @apply bg-red-50 text-red-500;
+}
+.detail-price {
+    @apply text-3xl font-extrabold text-[#576898] mb-5;
+}
+.detail-desc {
+    @apply text-slate-500 leading-relaxed mb-8;
+}
+
+.detail-qty-row {
+    @apply flex items-center gap-4 mb-6;
+}
+.qty-stepper {
+    @apply flex items-center gap-3;
+}
+.qty-btn {
+    @apply w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition;
+}
+.qty-input {
+    @apply w-12 text-center font-semibold text-slate-900 border border-slate-200 rounded-lg py-2 outline-none;
+}
+
+.detail-actions {
+    @apply flex flex-wrap gap-4;
+}
+.btn-tambah-keranjang {
+    @apply border border-slate-300 rounded-lg px-6 py-3 font-medium text-slate-700 hover:bg-white transition disabled:opacity-50 disabled:cursor-not-allowed;
+}
+.btn-beli-sekarang {
+    @apply bg-[#576898] hover:bg-[#495782] text-white rounded-lg px-6 py-3 font-medium transition disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+/* ---------- tabs ---------- */
+.tab-nav {
+    @apply flex gap-8 border-b border-slate-200;
+}
+.tab-btn {
+    @apply pb-4 text-sm font-medium text-slate-500 border-b-2 border-transparent hover:text-slate-700 transition;
+}
+.tab-btn-active {
+    @apply text-[#576898] border-[#576898];
+}
+.tab-panel {
+    @apply pt-6 text-slate-600 leading-relaxed;
+}
+
+/* ---------- produk terkait ---------- */
+.related-title {
+    @apply text-2xl font-extrabold text-slate-900;
+}
+.related-card {
+    @apply bg-white rounded-2xl overflow-hidden border border-slate-100;
+}
+.related-image {
+    @apply w-full h-44 object-cover;
+}
+.related-name {
+    @apply font-semibold text-slate-900 mb-1 hover:text-[#576898] transition;
+}
+.related-price {
+    @apply font-bold text-slate-900 mb-2;
+}
+.related-rating {
+    @apply text-xs mb-4;
+}

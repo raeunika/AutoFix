@@ -1,0 +1,111 @@
+@reference "./app.css";
+
+.keranjang-heading {
+    @apply bg-[#EFF3F6] py-8;
+}
+.keranjang-title {
+    @apply text-2xl md:text-3xl font-extrabold text-slate-900;
+}
+
+.keranjang-section {
+    @apply bg-[#F8F8F5] py-10;
+}
+
+.cart-empty {
+    @apply text-center py-16 text-slate-500;
+}
+
+.cart-table-head {
+    @apply grid grid-cols-[1fr_120px_140px_120px] text-sm font-semibold text-slate-500 pb-3 border-b border-slate-200;
+}
+
+.cart-row {
+    @apply grid grid-cols-[1fr_120px_140px_120px] items-center py-5 border-b border-slate-100 relative;
+}
+.cart-product {
+    @apply flex items-center gap-3 min-w-0 pr-4;
+}
+.cart-product-img {
+    @apply w-14 h-14 rounded-lg object-cover border border-slate-100 shrink-0;
+}
+.cart-product-name {
+    @apply font-semibold text-slate-900 text-sm;
+}
+.cart-product-meta {
+    @apply text-xs text-slate-400 mt-0.5;
+}
+.cart-price {
+    @apply text-right text-slate-700 text-sm;
+}
+.cart-qty {
+    @apply flex items-center justify-center gap-2;
+}
+.qty-btn {
+    @apply w-7 h-7 flex items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition;
+}
+.qty-value {
+    @apply w-6 text-center font-medium text-slate-900 text-sm;
+}
+.cart-subtotal {
+    @apply text-right font-bold text-slate-900 text-sm;
+}
+.cart-remove {
+    @apply absolute -right-8 top-1/2 -translate-y-1/2 hidden lg:block;
+}
+.cart-remove button {
+    @apply text-slate-300 hover:text-red-500 text-xl leading-none transition;
+}
+
+.back-link {
+    @apply inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-900 mt-6;
+}
+
+.summary-card {
+    @apply bg-white border border-slate-100 rounded-2xl p-5;
+}
+.summary-title {
+    @apply text-base font-bold text-slate-900 mb-4;
+}
+.summary-row {
+    @apply flex items-center justify-between text-sm text-slate-500 mb-2.5;
+}
+.summary-row span:last-child {
+    @apply font-semibold text-slate-900;
+}
+.promo-box {
+    @apply flex gap-2 my-4;
+}
+.promo-input {
+    @apply flex-1 border border-slate-200 rounded-lg px-3 py-2 text-sm outline-none;
+}
+.btn-terapkan {
+    @apply border border-slate-300 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition;
+}
+.summary-total {
+    @apply flex items-center justify-between border-t border-slate-100 pt-4 mb-4;
+}
+.summary-total-label {
+    @apply font-bold text-slate-900 text-sm;
+}
+.summary-total-value {
+    @apply text-lg font-extrabold text-[#576898];
+}
+.btn-checkout {
+    @apply bg-[#576898] hover:bg-[#495782] text-white font-semibold py-3 rounded-lg transition text-sm;
+}
+
+@media (max-width: 1024px) {
+    .cart-table-head {
+        @apply hidden;
+    }
+    .cart-row {
+        @apply grid-cols-1 gap-3;
+    }
+    .cart-price,
+    .cart-subtotal {
+        @apply text-left;
+    }
+    .cart-remove {
+        @apply static translate-y-0 self-start;
+    }
+}

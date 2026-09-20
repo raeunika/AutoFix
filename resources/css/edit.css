@@ -1,0 +1,100 @@
+@reference "./app.css";
+
+.profil-section {
+    @apply bg-[#EFF3F6] min-h-[80vh] px-6 py-12 max-w-3xl mx-auto;
+}
+.breadcrumb {
+    @apply text-xs text-slate-500 mb-2;
+}
+.breadcrumb a {
+    @apply hover:text-slate-700;
+}
+.page-title {
+    @apply text-2xl font-extrabold text-slate-900 mb-1;
+}
+.page-subtitle {
+    @apply text-slate-500 text-sm mb-6;
+}
+
+.profil-card {
+    @apply bg-white rounded-2xl shadow-lg p-8 mb-6;
+}
+.card-title {
+    @apply text-base font-bold text-slate-900 mb-1;
+}
+.card-desc {
+    @apply text-sm text-slate-500 mb-5;
+}
+.divider {
+    @apply border-t border-slate-200 my-6;
+}
+
+.photo-row {
+    @apply flex items-center gap-5;
+}
+.avatar {
+    @apply w-20 h-20 rounded-full object-cover border border-slate-200;
+}
+.avatar-initial {
+    @apply flex items-center justify-center bg-[#576898] text-white text-xl font-bold select-none;
+}
+.photo-actions {
+    @apply flex flex-col gap-2;
+}
+.photo-buttons {
+    @apply flex gap-2;
+}
+.hint {
+    @apply text-xs text-slate-400;
+}
+
+.form-error {
+    @apply text-xs text-red-600 mt-1;
+}
+.form-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 gap-5;
+}
+.field-full {
+    @apply sm:col-span-2;
+}
+.form-label {
+    @apply block text-sm font-medium text-slate-700 mb-2;
+}
+.form-input {
+    @apply w-full border border-slate-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#576898];
+}
+.form-textarea {
+    @apply resize-y min-h-[80px];
+}
+
+.actions-row {
+    @apply flex justify-end gap-3 mt-6;
+}
+.btn-submit {
+    @apply bg-[#576898] hover:bg-[#495782] text-white font-medium px-6 py-3 rounded-lg transition;
+}
+.btn-secondary {
+    @apply border border-slate-300 text-slate-700 font-medium px-6 py-3 rounded-lg hover:bg-slate-50 transition;
+}
+.btn-outline {
+    @apply inline-block border border-slate-300 text-sm font-medium text-slate-700 px-4 py-2 rounded-lg cursor-pointer hover:bg-slate-50;
+}
+.btn-danger-outline {
+    @apply text-red-600 border-red-200 hover:bg-red-50;
+}
+
+.danger-zone {
+    @apply bg-red-50 border border-red-100;
+}
+.text-danger {
+    @apply text-red-600;
+}
+.danger-row {
+    @apply flex items-center justify-between gap-4 flex-wrap;
+}
+.danger-desc {
+    @apply text-sm text-red-800 max-w-md;
+}
+.btn-danger {
+    @apply bg-white border border-red-500 text-red-600 text-sm font-medium px-4 py-2 rounded-lg hover:bg-red-50;
+}

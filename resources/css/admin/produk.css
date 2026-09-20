@@ -1,0 +1,89 @@
+@reference "../app.css";
+
+.admin-title {
+    @apply text-2xl font-extrabold text-slate-900;
+}
+.admin-subtitle {
+    @apply text-slate-500 text-sm mt-1;
+}
+
+.admin-toolbar {
+    @apply flex flex-wrap gap-3 mb-6;
+}
+.admin-search {
+    @apply flex-1 min-w-[240px] border border-slate-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#576898];
+}
+.admin-filter {
+    @apply border border-slate-200 rounded-lg px-4 py-2.5 text-sm bg-white;
+}
+
+.admin-table-wrap {
+    @apply bg-white rounded-2xl border border-slate-100 overflow-hidden;
+}
+.admin-table {
+    @apply w-full text-sm;
+}
+.admin-table thead {
+    @apply bg-[#F8F8F5] text-slate-500 text-xs uppercase;
+}
+.admin-table th {
+    @apply text-left font-semibold px-6 py-4 whitespace-nowrap;
+}
+.admin-table td {
+    @apply px-6 py-4 border-t border-slate-100 align-middle;
+}
+.admin-table-img {
+    @apply w-12 h-12 rounded-lg object-cover;
+}
+.admin-price {
+    @apply font-semibold text-slate-900;
+}
+
+.badge-ada {
+    @apply inline-block px-3 py-1 rounded-full text-xs font-medium bg-green-50 text-green-600;
+}
+.badge-habis {
+    @apply inline-block px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-500;
+}
+
+.btn-icon-edit {
+    @apply text-[#576898] hover:text-[#495782];
+}
+.btn-icon-delete {
+    @apply text-red-500 hover:text-red-600;
+}
+
+.btn-tambah {
+    @apply bg-[#576898] hover:bg-[#495782] text-white font-medium px-5 py-2.5 rounded-lg transition;
+}
+
+.panel-overlay {
+    @apply fixed inset-0 bg-black/30 z-40;
+}
+.panel-box {
+    @apply fixed right-0 top-0 h-full w-full max-w-md bg-white shadow-xl z-50 p-8 overflow-y-auto;
+}
+.panel-title {
+    @apply text-xl font-extrabold text-slate-900;
+}
+.panel-close {
+    @apply text-slate-400 hover:text-slate-600;
+}
+.form-label {
+    @apply block text-sm font-medium text-slate-700 mb-2;
+}
+.form-input {
+    @apply w-full border border-slate-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#576898];
+}
+.form-textarea {
+    @apply w-full border border-slate-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#576898] resize-none;
+}
+.upload-box {
+    @apply border-2 border-dashed border-slate-200 rounded-lg py-8 text-center text-slate-400 text-sm cursor-pointer hover:border-[#576898] transition;
+}
+.btn-batal {
+    @apply flex-1 border border-slate-300 text-slate-700 font-medium py-2.5 rounded-lg hover:bg-slate-50 transition;
+}
+.btn-simpan {
+    @apply flex-1 bg-[#576898] hover:bg-[#495782] text-white font-medium py-2.5 rounded-lg transition;
+}
