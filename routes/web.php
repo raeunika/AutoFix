@@ -6,6 +6,11 @@ use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\Admin\ProdukController;
+use App\Http\Controllers\Admin\PengaturanController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\PenjemputanController;
+use App\Http\Controllers\Admin\LaporanController;
+use App\Http\Controllers\Admin\CheckoutController;
 
 // bahasa
 Route::get('/lang/{locale}', function ($locale) {
@@ -44,13 +49,24 @@ Route::patch('/keranjang/{produk}', [KeranjangController::class, 'update'])->nam
 Route::delete('/keranjang/{produk}', [KeranjangController::class, 'destroy'])->name('keranjang.destroy');
 Route::post('/keranjang-promo', [KeranjangController::class, 'promo'])->name('keranjang.promo');
 
-// admin
-Route::prefix('admin')->name('admin.')->group(function () {
+// notifikasi midtrans: dipanggil server Midtrans langsung, jadi HARUS di luar
+// middleware 'auth' dan dikecualikan dari CSRF (lihat catatan di bootstrap/app.php)
+Route::post('/midtrans/notification', [CheckoutController::class, 'notification'])
+    ->name('midtrans.notification');
 
+// admin
+Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
+
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/produk', [ProdukController::class, 'index'])->name('produk.index');
     Route::post('/produk', [ProdukController::class, 'store'])->name('produk.store');
     Route::put('/produk/{produk}', [ProdukController::class, 'update'])->name('produk.update');
     Route::delete('/produk/{produk}', [ProdukController::class, 'destroy'])->name('produk.destroy');
+
+    Route::get('/penjemputan', [PenjemputanController::class, 'index'])->name('penjemputan.index');
+
+    Route::get('/pengaturan', [PengaturanController::class, 'index'])->name('pengaturan.index');
+    Route::put('/pengaturan', [PengaturanController::class, 'update'])->name('pengaturan.update');
 
 });
 
@@ -60,4 +76,29 @@ Route::middleware('auth')->group(function () {
     Route::put('/profil', [ProfilController::class, 'update'])->name('profil.update');
     Route::put('/profil/foto', [ProfilController::class, 'updateFoto'])->name('profil.foto');
     Route::put('/profil/password', [ProfilController::class, 'updatePassword'])->name('profil.password');
+
+    // checkout
+    Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
+    Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+    Route::get('/checkout/selesai/{order}', [CheckoutController::class, 'selesai'])->name('checkout.selesai');
+});
+
+Route::prefix('laporan')->name('laporan.')->middleware('auth')->group(function () {
+    Route::get('/', fn () => redirect()->route('laporan.transaksi.index'))->name('index');
+
+    Route::get('/transaksi', [LaporanController::class, 'transaksi'])->name('transaksi.index');
+
+    Route::get('/pelanggan', [LaporanController::class, 'pelanggan'])->name('pelanggan.index');
+    Route::post('/pelanggan', [LaporanController::class, 'pelangganStore'])->name('pelanggan.store');
+    Route::put('/pelanggan/{id}', [LaporanController::class, 'pelangganUpdate'])->name('pelanggan.update');
+    Route::delete('/pelanggan/{id}', [LaporanController::class, 'pelangganDestroy'])->name('pelanggan.destroy');
+
+    Route::get('/montir', [LaporanController::class, 'montir'])->name('montir.index');
+    Route::post('/montir', [LaporanController::class, 'montirStore'])->name('montir.store');
+    Route::put('/montir/{id}', [LaporanController::class, 'montirUpdate'])->name('montir.update');
+    Route::delete('/montir/{id}', [LaporanController::class, 'montirDestroy'])->name('montir.destroy');
+
+    Route::get('/{jenis}/export', [LaporanController::class, 'export'])
+        ->whereIn('jenis', ['transaksi', 'pelanggan', 'montir'])
+        ->name('export');
 });

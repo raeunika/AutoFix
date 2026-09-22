@@ -1,0 +1,161 @@
+@reference "../app.css";
+
+.admin-title {
+    @apply text-2xl font-extrabold text-slate-900;
+}
+.admin-subtitle {
+    @apply text-slate-500 text-sm mt-1;
+}
+
+.admin-table-wrap {
+    @apply bg-white rounded-2xl border border-slate-100 overflow-hidden;
+}
+.admin-table {
+    @apply w-full text-sm;
+}
+.admin-table thead {
+    @apply bg-[#F8F8F5] text-slate-500 text-xs uppercase;
+}
+.admin-table th {
+    @apply text-left font-semibold px-4 py-4 whitespace-nowrap;
+}
+.admin-table td {
+    @apply px-4 py-4 border-t border-slate-100 align-middle whitespace-nowrap;
+}
+.admin-table tbody tr:hover {
+    @apply bg-slate-50/60;
+}
+.admin-table .pjm-lokasi,
+.admin-table .pjm-motor {
+    @apply whitespace-normal;
+}
+
+.pjm-breadcrumb {
+    @apply flex items-center gap-1.5 text-xs text-slate-500 mb-1;
+}
+.pjm-breadcrumb-current {
+    @apply text-[#576898] font-medium;
+}
+
+.pjm-stat-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4;
+}
+.pjm-stat-card {
+    @apply bg-white border border-slate-100 rounded-2xl p-6;
+}
+.pjm-stat-top {
+    @apply flex items-start justify-between mb-4;
+}
+.pjm-stat-label {
+    @apply text-slate-500 text-sm;
+}
+.pjm-stat-value {
+    @apply text-3xl font-extrabold text-slate-900;
+}
+.pjm-stat-icon {
+    @apply w-9 h-9 rounded-lg flex items-center justify-center shrink-0;
+}
+.pjm-stat-icon--amber {
+    @apply bg-amber-50 text-amber-500;
+}
+.pjm-stat-icon--indigo {
+    @apply bg-[#EEF0F8] text-[#576898];
+}
+.pjm-stat-icon--purple {
+    @apply bg-violet-50 text-violet-600;
+}
+.pjm-stat-icon--green {
+    @apply bg-green-50 text-green-600;
+}
+
+.pjm-layout {
+    @apply grid grid-cols-1 2xl:grid-cols-[minmax(0,1fr)_340px] gap-6 items-start;
+}
+
+.pjm-table-scroll {
+    @apply overflow-x-auto;
+}
+.pjm-id {
+    @apply font-semibold text-slate-900;
+}
+.pjm-name {
+    @apply block font-semibold text-slate-900;
+}
+.pjm-sub {
+    @apply block text-xs text-slate-400 mt-0.5;
+}
+.pjm-lokasi {
+    @apply min-w-[200px] text-slate-600;
+}
+.pjm-motor {
+    @apply min-w-[130px] text-slate-500;
+}
+.pjm-unassigned {
+    @apply font-semibold text-red-600;
+}
+
+.pjm-badge-menunggu {
+    @apply inline-block px-3 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-600;
+}
+.pjm-badge-dijemput {
+    @apply inline-block px-3 py-1 rounded-full text-xs font-medium bg-[#EEF0F8] text-[#576898];
+}
+.pjm-badge-selesai {
+    @apply inline-block px-3 py-1 rounded-full text-xs font-medium bg-green-50 text-green-600;
+}
+
+.pjm-side {
+    @apply bg-white border border-slate-100 rounded-2xl p-6;
+}
+.pjm-side-title {
+    @apply text-base font-bold text-slate-900;
+}
+.pjm-side-sub {
+    @apply text-xs text-slate-400 mt-1 mb-4;
+}
+.pjm-montir-list {
+    @apply flex flex-col gap-3 list-none p-0 m-0;
+}
+.pjm-montir {
+    @apply flex items-center justify-between gap-3 border border-slate-200 rounded-lg px-4 py-3;
+}
+.pjm-montir-info {
+    @apply flex items-center gap-3 min-w-0;
+}
+.pjm-dot {
+    @apply w-2 h-2 rounded-full shrink-0;
+}
+.pjm-dot--ok {
+    @apply bg-green-600;
+}
+.pjm-dot--full {
+    @apply bg-red-500;
+}
+.pjm-montir-name {
+    @apply block text-sm font-semibold text-slate-900 truncate;
+}
+.pjm-montir-status {
+    @apply block text-xs text-slate-400;
+}
+.pjm-montir-status--full {
+    @apply text-red-500;
+}
+.pjm-load {
+    @apply text-sm text-slate-400 whitespace-nowrap;
+}
+.pjm-load-count {
+    @apply font-semibold text-[#576898];
+}
+.pjm-load--full .pjm-load-count {
+    @apply text-red-500;
+}
+
+.pjm-side-foot {
+    @apply border-t border-slate-100 mt-5 pt-4;
+}
+.pjm-side-hint {
+    @apply text-xs text-slate-400 mb-3;
+}
+.pjm-btn-assign {
+    @apply w-full bg-[#576898] text-white font-semibold text-sm py-3 rounded-lg hover:bg-[#495782] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#576898];
+}

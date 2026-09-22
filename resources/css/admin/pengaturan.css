@@ -1,0 +1,166 @@
+@reference "../app.css";
+
+.admin-breadcrumb {
+    @apply text-xs text-slate-500 mb-2;
+}
+.admin-breadcrumb span {
+    @apply text-[#576898];
+}
+.admin-title {
+    @apply text-2xl font-extrabold text-slate-900;
+}
+.admin-subtitle {
+    @apply text-slate-500 text-sm mt-1;
+}
+
+.alert-sukses {
+    @apply mt-6 rounded-lg bg-green-50 border border-green-200 text-green-700 text-sm px-4 py-3;
+}
+.alert-error {
+    @apply mt-6 rounded-lg bg-red-50 border border-red-200 text-red-600 text-sm px-4 py-3;
+}
+.alert-error ul {
+    @apply list-disc pl-5 space-y-1;
+}
+
+.pengaturan-grid {
+    @apply grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8 items-start;
+}
+.pengaturan-kolom {
+    @apply flex flex-col gap-6;
+}
+
+.kartu {
+    @apply bg-white rounded-2xl border border-slate-100 p-7;
+}
+.kartu-judul {
+    @apply text-base font-bold text-slate-900 mb-6;
+}
+.kartu-subjudul {
+    @apply text-sm font-bold text-slate-900 mb-4;
+}
+.kartu-pemisah {
+    @apply border-t border-slate-100 my-5;
+}
+
+.form-group {
+    @apply mb-4;
+}
+.form-group:last-child {
+    @apply mb-0;
+}
+.form-label {
+    @apply block text-sm font-medium text-slate-900 mb-2;
+}
+.form-input {
+    @apply w-full bg-[#F8F8F5] border border-slate-200 rounded-lg px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#576898];
+}
+
+.profil-atas {
+    @apply flex flex-col sm:flex-row gap-5 mb-4;
+}
+.profil-atas-field {
+    @apply flex-1;
+}
+.logo-box {
+    @apply flex flex-col items-center justify-center gap-2 w-[120px] h-[120px] shrink-0 border-2 border-dashed border-slate-200 rounded-xl bg-[#F8F8F5] cursor-pointer text-center hover:border-[#576898] transition;
+}
+.logo-box input {
+    @apply hidden;
+}
+.logo-box-img {
+    @apply w-10 h-10 object-contain;
+}
+.logo-box-text {
+    @apply text-xs font-medium text-[#576898] px-2 break-all;
+}
+
+.jam-table {
+    @apply w-full text-sm;
+}
+.jam-table thead {
+    @apply bg-[#F8F8F5] text-[#576898] text-xs;
+}
+.jam-table th {
+    @apply text-left font-medium px-3 py-2.5;
+}
+.jam-table td {
+    @apply px-3 py-2.5 border-b border-slate-100 align-middle;
+}
+.jam-table tbody tr:last-child td {
+    @apply border-b-0;
+}
+.jam-table .kolom-kanan {
+    @apply text-right;
+}
+.jam-hari {
+    @apply font-medium text-slate-800;
+}
+.jam-input {
+    @apply bg-transparent border border-transparent rounded-md px-2 py-1 text-sm text-slate-700 hover:border-slate-200 focus:border-[#576898] focus:outline-none;
+}
+
+.status-toggle {
+    @apply cursor-pointer;
+}
+.status-toggle input {
+    @apply hidden;
+}
+.status-buka,
+.status-libur {
+    @apply px-3 py-1 rounded-full text-xs font-medium;
+}
+.status-buka {
+    @apply hidden bg-green-50 text-green-600;
+}
+.status-libur {
+    @apply inline-block bg-red-50 text-red-500;
+}
+.status-toggle input:checked ~ .status-buka {
+    @apply inline-block;
+}
+.status-toggle input:checked ~ .status-libur {
+    @apply hidden;
+}
+
+.toggle-row {
+    @apply flex items-center justify-between gap-4 py-4 border-b border-slate-100;
+}
+.toggle-row:first-of-type {
+    @apply pt-0;
+}
+.toggle-row:last-child {
+    @apply border-b-0 pb-0;
+}
+.toggle-judul {
+    @apply text-sm font-semibold text-slate-900;
+}
+.toggle-deskripsi {
+    @apply text-xs text-slate-500 mt-1;
+}
+.toggle {
+    @apply relative inline-block w-[52px] h-7 shrink-0 cursor-pointer;
+}
+.toggle input {
+    @apply sr-only;
+}
+.toggle-track {
+    @apply absolute inset-0 rounded-full bg-slate-300 transition;
+}
+.toggle-track::after {
+    content: '';
+    @apply absolute top-1 left-1 w-5 h-5 rounded-full bg-white transition;
+}
+.toggle input:checked + .toggle-track {
+    @apply bg-[#576898];
+}
+.toggle input:checked + .toggle-track::after {
+    @apply translate-x-6;
+}
+
+.aksi-simpan {
+    @apply flex justify-end;
+}
+.btn-simpan-besar {
+    @apply inline-flex items-center gap-2 bg-[#576898] hover:bg-[#495782] text-white font-medium px-8 py-4 rounded-xl transition;
+}

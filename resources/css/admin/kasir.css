@@ -1,0 +1,124 @@
+@reference "../app.css";
+
+.admin-breadcrumb {
+    @apply text-xs text-slate-500 mb-2;
+}
+.admin-breadcrumb span {
+    @apply text-[#576898];
+}
+.admin-title {
+    @apply text-2xl font-extrabold text-slate-900;
+}
+.admin-subtitle {
+    @apply text-slate-500 text-sm mt-1;
+}
+
+.alert-error {
+    @apply mt-6 rounded-lg bg-red-50 border border-red-200 text-red-600 text-sm px-4 py-3;
+}
+.kasir-error-hidden {
+    @apply hidden;
+}
+
+.kasir-grid {
+    @apply grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-6 mt-8 items-start;
+}
+.kartu {
+    @apply bg-white rounded-2xl border border-slate-100 p-6;
+}
+.kartu-judul {
+    @apply text-base font-bold text-slate-900 mb-4;
+}
+
+.cari-box {
+    @apply flex items-center gap-3 bg-[#F8F8F5] border border-slate-200 rounded-lg px-4 py-3 text-slate-400 mb-5;
+}
+.cari-input {
+    @apply flex-1 bg-transparent text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none;
+}
+
+.daftar-produk {
+    @apply grid grid-cols-2 sm:grid-cols-3 gap-3 min-h-[120px];
+}
+.produk-item {
+    @apply flex flex-col items-start gap-1 border border-slate-200 rounded-lg p-3 text-left hover:border-[#576898] hover:bg-[#F8F8F5] transition cursor-pointer;
+}
+.produk-nama {
+    @apply text-sm font-semibold text-slate-900;
+}
+.produk-harga {
+    @apply text-sm text-[#576898] font-medium;
+}
+.produk-stok {
+    @apply text-xs text-slate-400;
+}
+
+.daftar-keranjang {
+    @apply flex flex-col gap-3 max-h-[320px] overflow-y-auto mb-5;
+}
+.keranjang-kosong {
+    @apply text-center text-sm text-slate-400 py-8;
+}
+.keranjang-item {
+    @apply grid grid-cols-[1fr_auto_auto] items-center gap-3 border-b border-slate-100 pb-3;
+}
+.keranjang-item-info {
+    @apply flex flex-col;
+}
+.keranjang-item-nama {
+    @apply text-sm font-semibold text-slate-900;
+}
+.keranjang-item-harga {
+    @apply text-xs text-slate-400;
+}
+.keranjang-item-qty {
+    @apply flex items-center gap-2;
+}
+.btn-qty {
+    @apply w-6 h-6 flex items-center justify-center rounded-md border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer;
+}
+.keranjang-item-subtotal {
+    @apply text-sm font-semibold text-slate-900 text-right;
+}
+
+.form-group {
+    @apply mb-4;
+}
+.form-label {
+    @apply block text-sm font-medium text-slate-900 mb-2;
+}
+.form-input {
+    @apply w-full bg-[#F8F8F5] border border-slate-200 rounded-lg px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#576898];
+}
+
+.metode-bayar-pilihan {
+    @apply flex gap-3;
+}
+.metode-opsi {
+    @apply flex-1 flex items-center justify-center gap-2 border border-slate-200 rounded-lg py-2.5 text-sm text-slate-600 cursor-pointer has-[:checked]:border-[#576898] has-[:checked]:text-[#576898] has-[:checked]:bg-[#576898]/5;
+}
+.metode-opsi input {
+    @apply accent-[#576898];
+}
+
+.kasir-kembalian {
+    @apply text-sm text-slate-500 mt-2;
+}
+
+.kasir-total-box {
+    @apply flex items-center justify-between bg-[#F8F8F5] rounded-lg px-4 py-3 mb-4;
+}
+.kasir-total-box span:first-child {
+    @apply text-sm text-slate-600;
+}
+.kasir-total-box span:last-child {
+    @apply text-lg font-bold text-slate-900;
+}
+
+.btn-bayar {
+    @apply w-full bg-[#576898] hover:bg-[#495782] disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-medium py-3.5 rounded-xl transition cursor-pointer;
+}
+
+.kasir-form-tersembunyi {
+    @apply hidden;
+}

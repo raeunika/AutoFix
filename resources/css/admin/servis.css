@@ -1,0 +1,182 @@
+@reference "../app.css";
+
+.admin-breadcrumb {
+    @apply text-xs text-slate-500 mb-2;
+}
+.admin-breadcrumb span {
+    @apply text-[#576898];
+}
+.admin-title {
+    @apply text-2xl font-extrabold text-slate-900;
+}
+.admin-subtitle {
+    @apply text-slate-500 text-sm mt-1;
+}
+
+.alert-sukses {
+    @apply mt-6 rounded-lg bg-green-50 border border-green-200 text-green-700 text-sm px-4 py-3;
+}
+.alert-error {
+    @apply mt-6 rounded-lg bg-red-50 border border-red-200 text-red-600 text-sm px-4 py-3;
+}
+.alert-error ul {
+    @apply list-disc pl-5 space-y-1;
+}
+
+.servis-header {
+    @apply flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4;
+}
+.btn-tambah {
+    @apply inline-flex items-center gap-2 shrink-0 bg-[#576898] hover:bg-[#495782] text-white text-sm font-medium px-5 py-3 rounded-lg transition cursor-pointer;
+}
+
+.servis-filter {
+    @apply flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-8;
+}
+.cari-box {
+    @apply flex items-center gap-3 w-full sm:w-80 bg-white border border-slate-200 rounded-lg px-4 py-3 text-slate-400;
+}
+.cari-input {
+    @apply flex-1 bg-transparent text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none;
+}
+.kategori-box {
+    @apply inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg px-4 py-3 text-sm text-slate-600;
+}
+.kategori-select {
+    @apply bg-transparent font-semibold text-slate-900 focus:outline-none cursor-pointer;
+}
+
+.kartu {
+    @apply bg-white rounded-2xl border border-slate-100 p-6 mt-6;
+}
+.kartu-judul {
+    @apply text-base font-bold text-slate-900 mb-6;
+}
+
+.tabel-scroll {
+    @apply overflow-x-auto;
+}
+.servis-table {
+    @apply w-full text-sm;
+}
+.servis-table thead {
+    @apply bg-slate-100 text-[#576898] text-xs;
+}
+.servis-table th {
+    @apply text-left font-medium px-4 py-3 whitespace-nowrap;
+}
+.servis-table td {
+    @apply px-4 py-3.5 border-b border-slate-100 align-middle text-slate-600;
+}
+.servis-table tbody tr:last-child td {
+    @apply border-b-0;
+}
+.servis-table .kolom-kanan {
+    @apply text-right;
+}
+.servis-nama {
+    @apply font-semibold text-slate-900;
+}
+.servis-kategori {
+    @apply text-[#576898];
+}
+.servis-deskripsi {
+    @apply max-w-[160px] truncate;
+}
+.servis-biaya {
+    @apply font-semibold text-slate-900 whitespace-nowrap;
+}
+.servis-kosong {
+    @apply text-center text-slate-400 py-10;
+}
+
+.badge {
+    @apply inline-block px-3 py-1 rounded-md text-xs font-medium;
+}
+.badge-aktif {
+    @apply bg-green-50 text-green-600;
+}
+.badge-nonaktif {
+    @apply bg-slate-100 text-slate-500;
+}
+
+.aksi-group {
+    @apply inline-flex items-center gap-3;
+}
+.btn-aksi {
+    @apply inline-flex items-center transition cursor-pointer;
+}
+.btn-aksi-edit {
+    @apply text-slate-500 hover:text-[#576898];
+}
+.btn-aksi-hapus {
+    @apply text-red-500 hover:text-red-700;
+}
+
+.servis-pagination {
+    @apply mt-6 flex justify-center;
+}
+
+.modal {
+    @apply fixed inset-0 z-50 hidden items-center justify-center p-4;
+}
+.modal.terbuka {
+    @apply flex;
+}
+.modal-overlay {
+    @apply absolute inset-0 bg-slate-900/50;
+}
+.modal-kotak {
+    @apply relative w-full max-w-lg max-h-full overflow-y-auto bg-white rounded-2xl p-7 shadow-xl;
+}
+.modal-aksi {
+    @apply flex justify-end gap-3 mt-6;
+}
+.btn-batal {
+    @apply px-5 py-3 rounded-lg border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50 transition cursor-pointer;
+}
+.btn-simpan {
+    @apply px-6 py-3 rounded-lg bg-[#576898] hover:bg-[#495782] text-white text-sm font-medium transition cursor-pointer;
+}
+
+.form-group {
+    @apply mb-4;
+}
+.form-label {
+    @apply block text-sm font-medium text-slate-900 mb-2;
+}
+.form-input {
+    @apply w-full bg-[#F8F8F5] border border-slate-200 rounded-lg px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#576898];
+}
+.form-textarea {
+    @apply resize-none;
+}
+.form-baris {
+    @apply grid grid-cols-1 sm:grid-cols-2 gap-4;
+}
+.status-row {
+    @apply flex items-center justify-between;
+}
+.status-row .form-label {
+    @apply mb-0;
+}
+
+.toggle {
+    @apply relative inline-block w-[52px] h-7 shrink-0 cursor-pointer;
+}
+.toggle input {
+    @apply sr-only;
+}
+.toggle-track {
+    @apply absolute inset-0 rounded-full bg-slate-300 transition;
+}
+.toggle-track::after {
+    content: '';
+    @apply absolute top-1 left-1 w-5 h-5 rounded-full bg-white transition;
+}
+.toggle input:checked + .toggle-track {
+    @apply bg-[#576898];
+}
+.toggle input:checked + .toggle-track::after {
+    @apply translate-x-6;
+}

@@ -1,0 +1,36 @@
+<?php
+
+return [
+    'judul_halaman' => 'Kasir - Admin AutoFix',
+    'judul_struk' => 'Struk Transaksi - Admin AutoFix',
+    'breadcrumb' => 'Kasir',
+    'judul' => 'Kasir',
+    'subjudul' => 'Catat transaksi pelanggan yang membeli sparepart langsung di tempat.',
+
+    'cari_placeholder' => 'Cari nama sparepart...',
+    'stok' => 'Stok',
+    'keranjang' => 'Keranjang Belanja',
+    'keranjang_kosong' => 'Belum ada item di keranjang.',
+    'nama_pembeli' => 'Nama Pembeli',
+    'pelanggan_umum' => 'Pelanggan Umum',
+    'metode_bayar' => 'Metode Pembayaran',
+    'tunai' => 'Tunai',
+    'qris' => 'QRIS',
+    'uang_dibayar' => 'Uang Dibayar',
+    'kembalian' => 'Kembalian',
+    'total' => 'Total',
+    'bayar' => 'Bayar',
+    'uang_kurang' => 'Uang yang dibayarkan kurang dari total belanja.',
+    'stok_kurang' => 'Stok :nama tidak mencukupi.',
+
+    'kasir_baru' => 'Transaksi Baru',
+    'cetak' => 'Cetak Struk',
+    'alamat_bengkel' => 'Jl. Contoh No. 123, Malang',
+    'no_transaksi' => 'No. Transaksi',
+    'tanggal' => 'Tanggal',
+    'pembeli' => 'Pembeli',
+    'item' => 'Item',
+    'qty' => 'Qty',
+    'subtotal' => 'Subtotal',
+    'terima_kasih' => 'Terima kasih atas kunjungan Anda',
+];

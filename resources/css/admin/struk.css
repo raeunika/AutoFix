@@ -1,0 +1,62 @@
+@reference "../app.css";
+
+.struk-aksi {
+    @apply flex justify-between items-center mb-6 print:hidden;
+}
+.btn-kembali {
+    @apply text-sm font-medium text-slate-600 hover:text-[#576898];
+}
+.btn-print {
+    @apply bg-[#576898] hover:bg-[#495782] text-white text-sm font-medium px-5 py-2.5 rounded-lg transition cursor-pointer;
+}
+
+.struk-kertas {
+    @apply max-w-sm mx-auto bg-white border border-slate-100 rounded-2xl p-6 font-mono text-sm text-slate-700;
+}
+
+.struk-header {
+    @apply text-center border-b border-dashed border-slate-300 pb-4 mb-4;
+}
+.struk-nama-bengkel {
+    @apply text-lg font-bold text-slate-900;
+}
+.struk-alamat {
+    @apply text-xs text-slate-400 mt-1;
+}
+
+.struk-info {
+    @apply flex flex-col gap-1 border-b border-dashed border-slate-300 pb-4 mb-4;
+}
+.struk-info-baris {
+    @apply flex justify-between text-xs;
+}
+
+.struk-tabel {
+    @apply w-full text-xs border-b border-dashed border-slate-300 pb-2 mb-4;
+}
+.struk-tabel th {
+    @apply text-left font-medium text-slate-400 pb-2;
+}
+.struk-tabel .kolom-kanan {
+    @apply text-right;
+}
+.struk-tabel td {
+    @apply py-1.5 align-top;
+}
+.struk-harga-satuan {
+    @apply block text-slate-400;
+}
+
+.struk-ringkasan {
+    @apply flex flex-col gap-1.5 border-b border-dashed border-slate-300 pb-4 mb-4;
+}
+.struk-ringkasan-baris {
+    @apply flex justify-between text-xs;
+}
+.struk-total {
+    @apply text-sm font-bold text-slate-900;
+}
+
+.struk-footer {
+    @apply text-center text-xs text-slate-400;
+}

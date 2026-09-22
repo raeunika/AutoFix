@@ -25,7 +25,8 @@ return array (
   'placeholder_pass_konfirmasi' => 'Repeat the new password',
   'btn_batal' => 'Cancelled',
   'btn_simpan' => 'Save Changes',
-  'section_bahaya' => 'Danger Zone',
+  'btn_perbarui_sandi' => 'Update Password',
+  'section_bahaya' => 'Warning',
   'desc_bahaya' => 'Deleting an account will permanently delete all history of service bookings and spare parts purchases.',
   'btn_hapus_akun' => 'Delete Account',
 );

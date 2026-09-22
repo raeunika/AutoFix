@@ -2,7 +2,7 @@
 
 return array (
   'hero_badge' => 'TRUSTED & EXPERIENCED',
-  'hero_title' => 'Best Motorcycle Maintenance & Spare Parts Solution',
+  'hero_title' => 'Best Motorcycle Maintenance & Spare Parts Solutions',
   'hero_text' => 'Enjoy the convenience of maintaining your motorbike with online service booking services and shopping for high quality spare parts, directly from your home.',
   'btn_booking' => 'Service Booking',
   'btn_belanja' => 'Shop Products',
