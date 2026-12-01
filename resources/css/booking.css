@@ -1,0 +1,375 @@
+@reference "./app.css";
+
+/* ==== Heading ==== */
+.booking-heading {
+    @apply bg-[#EFF3F6] py-10;
+}
+.booking-heading-title {
+    @apply text-2xl md:text-3xl font-extrabold text-slate-900 text-center;
+}
+.booking-heading-subtitle {
+    @apply text-sm text-slate-500 text-center mt-2;
+}
+
+/* ==== Section wrapper (samain sama katalog-section) ==== */
+.booking-section {
+    @apply bg-[#F8F8F5] py-10;
+}
+
+/* LANGKAH-LANGKAH */
+.booking-steps {
+    @apply flex items-center max-w-3xl mx-auto mb-10;
+}
+.step-item {
+    @apply flex flex-col items-center gap-2 relative z-10;
+}
+.step-icon {
+    @apply w-11 h-11 rounded-full flex items-center justify-center bg-white border border-slate-200 text-slate-400 transition;
+}
+.step-icon-active {
+    @apply bg-[#576898] border-[#576898] text-white;
+}
+.step-icon-done {
+    @apply bg-[#EFF1F7] border-[#576898] text-[#576898];
+}
+.step-label {
+    @apply text-sm text-slate-400;
+}
+.step-label-active {
+    @apply text-[#576898] font-semibold;
+}
+.step-connector {
+    @apply flex-1 h-px bg-slate-200 mx-2 -mt-6;
+}
+
+/* CARD BELAKANG */
+.booking-card {
+    @apply bg-white border border-slate-100 rounded-2xl p-8 max-w-5xl mx-auto grid md:grid-cols-[1fr_320px] gap-10 items-start;
+}
+.booking-card-title {
+    @apply font-bold text-slate-900 text-lg mb-5 md:col-span-2;
+}
+
+/* TANGGAL, BULAN */
+.calendar-box {
+    @apply border border-slate-100 rounded-xl p-4;
+}
+.calendar-nav {
+    @apply flex items-center justify-between mb-4;
+}
+.calendar-nav-btn {
+    @apply text-slate-400 hover:text-slate-700 transition;
+}
+.calendar-month {
+    @apply font-semibold text-slate-900 text-sm;
+}
+.calendar-grid {
+    @apply grid grid-cols-7 gap-y-2 text-center text-sm;
+}
+.calendar-day-label {
+    @apply text-slate-400 text-xs font-medium;
+}
+.calendar-date {
+    @apply w-9 h-9 mx-auto flex items-center justify-center rounded-full text-slate-700 hover:bg-slate-100 cursor-pointer transition;
+}
+.calendar-date-muted {
+    @apply text-slate-300 pointer-events-none;
+}
+.calendar-date-active {
+    @apply bg-[#576898] text-white font-semibold hover:bg-[#576898];
+}
+
+/* WAKTU */
+.waktu-label {
+    @apply text-sm text-slate-500 font-medium mb-3;
+}
+.waktu-list {
+    @apply grid grid-cols-2 gap-3;
+}
+.waktu-slot {
+    @apply border border-slate-200 rounded-lg py-3 text-center text-sm font-medium text-slate-700 hover:border-[#576898] transition cursor-pointer;
+}
+.waktu-slot:has(input:checked) {
+    @apply border-[#576898] bg-[#EFF1F7] text-[#576898] font-semibold;
+}
+.waktu-slot-disabled {
+    @apply text-slate-300 border-slate-100 cursor-not-allowed pointer-events-none;
+}
+
+.montir-wrap { margin-top: 1.5rem; }
+
+.montir-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.montir-card {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 1rem 1.25rem;
+    background: #fff;
+    border: 1px solid #e2e6ef;
+    border-radius: 0.875rem;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+.montir-card:hover { background: #f8fafc; }
+
+/* terpilih */
+.montir-card:has(input:checked) {
+    border-color: #4f46e5;
+    background: #f5f6ff;
+    box-shadow: 0 0 0 1px #4f46e5;
+}
+.montir-card:has(input:focus-visible) {
+    outline: 2px solid #4f46e5;
+    outline-offset: 2px;
+}
+
+.montir-dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 9999px;
+    background: #16a34a;
+    flex-shrink: 0;
+}
+
+.montir-info { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.montir-nama { font-weight: 600; font-size: 1rem; color: #0f172a; }
+.montir-status { font-size: 0.85rem; color: #94a3b8; }
+
+.montir-job { font-size: 1rem; color: #94a3b8; white-space: nowrap; }
+.montir-job strong { font-weight: 700; color: #4b5a8a; }
+
+/* penuh: merah & tidak bisa diklik */
+.montir-card-penuh { cursor: not-allowed; background: #fff; }
+.montir-card-penuh:hover { background: #fff; }
+.montir-card-penuh .montir-dot { background: #ef2b3d; }
+.montir-card-penuh .montir-status,
+.montir-card-penuh .montir-job strong { color: #ef2b3d; }
+.montir-card-penuh .montir-nama { opacity: 0.6; }
+
+.montir-error { margin-top: 0.5rem; font-size: 0.85rem; color: #ef2b3d; }
+
+/* TOMBOL LANJUT */
+.btn-lanjut-wrap {
+    @apply flex justify-end mt-8 md:col-span-2;
+}
+.btn-lanjut {
+    @apply bg-[#576898] text-white rounded-lg px-4 py-2 font-semibold flex items-center gap-2 hover:bg-[#495782] cursor-pointer transition;
+}
+
+/* KENDARAAN */
+.kendaraan-card {
+    @apply bg-white border border-slate-100 rounded-2xl p-8 max-w-2xl mx-auto flex flex-col gap-6;
+}
+.form-group {
+    @apply flex flex-col gap-2;
+}
+.form-label {
+    @apply text-sm font-medium text-slate-700;
+}
+.form-hint {
+    @apply text-slate-400 font-normal;
+}
+.form-input {
+    @apply w-full border border-slate-200 rounded-lg px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#576898] focus:ring-2 focus:ring-[#576898]/20 transition;
+}
+.form-input-plat {
+    @apply uppercase tracking-wider;
+}
+.form-error {
+    @apply text-xs text-red-500;
+}
+.kendaraan-actions {
+    @apply flex items-center justify-between mt-2;
+}
+.btn-kembali {
+    @apply text-sm font-medium text-slate-500 hover:text-slate-800 transition;
+}
+
+.konfirmasi-wrap { max-width: 40rem; margin: 0 auto; }
+
+/* matikan grid dua kolom bawaan .booking-card untuk halaman ini */
+.booking-card.konfirmasi-card,
+.booking-card.konfirmasi-sukses {
+    display: block;
+    grid-template-columns: none;
+}
+
+.konfirmasi-card .booking-card-title { margin-bottom: 0.25rem; }
+
+.konfirmasi-group { margin-top: 1.5rem; }
+
+.konfirmasi-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+.konfirmasi-group-head h3 { font-weight: 700; font-size: 0.95rem; color: #0f172a; }
+.konfirmasi-group-head a { font-size: 0.85rem; color: #4b5a8a; text-decoration: underline; }
+
+.konfirmasi-list {
+    border: 1px solid #e2e6ef;
+    border-radius: 0.875rem;
+    padding: 0.25rem 1.25rem;
+}
+.konfirmasi-list > div {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #eef1f7;
+}
+.konfirmasi-list > div:last-child { border-bottom: 0; }
+.konfirmasi-list dt { flex-shrink: 0; color: #94a3b8; font-size: 0.9rem; }
+.konfirmasi-list dd {
+    min-width: 0;
+    text-align: right;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #0f172a;
+    overflow-wrap: anywhere;   /* email/keluhan panjang tidak keluar kotak */
+}
+
+.konfirmasi-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 2rem;
+}
+.konfirmasi-back { font-size: 0.9rem; color: #4b5a8a; }
+
+.konfirmasi-sukses { text-align: center; }
+.konfirmasi-sukses p { margin: 1rem 0 1.5rem; color: #64748b; }
+
+
+/* ==== HALAMAN SUKSES ==== */
+.sukses-card {
+    background: #fff;
+    border: 1px solid #f1f5f9;
+    border-radius: 1rem;
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+}
+
+.sukses-icon {
+    width: 4.5rem;
+    height: 4.5rem;
+    margin: 0 auto 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: #dcfce7;
+    color: #16a34a;
+    animation: sukses-pop 0.45s ease-out;
+}
+.sukses-icon svg { width: 2.25rem; height: 2.25rem; }
+.sukses-icon path {
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+    animation: sukses-draw 0.4s 0.25s ease-out forwards;
+}
+
+@keyframes sukses-pop {
+    0%   { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1);   opacity: 1; }
+}
+@keyframes sukses-draw {
+    to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sukses-icon, .sukses-icon path { animation: none; stroke-dashoffset: 0; }
+}
+
+.sukses-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+.sukses-desc {
+    margin: 0.5rem auto 0;
+    max-width: 24rem;
+    font-size: 0.875rem;
+    color: #64748b;
+}
+
+.sukses-list {
+    margin-top: 1.75rem;
+    padding: 0.25rem 1.25rem;
+    border: 1px solid #f1f5f9;
+    border-radius: 0.75rem;
+    background: #fafbfc;
+    text-align: left;
+}
+
+.sukses-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1.75rem;
+}
+.sukses-link { font-size: 0.85rem; color: #64748b; }
+.sukses-link:hover { color: #0f172a; }
+.sukses-actions .btn-lanjut {
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.55rem 1.1rem;
+}
+
+/* ==== TAMBAHKAN DI PALING BAWAH resources/css/booking.css ==== */
+
+/* LAYANAN (datang ke bengkel / jemput motor / home service) */
+.layanan-wrap {
+    @apply md:col-span-2;
+    margin-top: 0.5rem;
+}
+
+.layanan-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+@media (min-width: 768px) {
+    .layanan-list { grid-template-columns: repeat(3, 1fr); }
+}
+
+.layanan-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem 1.25rem;
+    background: #fff;
+    border: 1px solid #e2e6ef;
+    border-radius: 0.875rem;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+.layanan-card:hover { background: #f8fafc; }
+
+/* terpilih */
+.layanan-card:has(input:checked) {
+    border-color: #576898;
+    background: #eff1f7;
+    box-shadow: 0 0 0 1px #576898;
+}
+.layanan-card:has(input:focus-visible) {
+    outline: 2px solid #576898;
+    outline-offset: 2px;
+}
+
+.layanan-nama { font-weight: 600; font-size: 0.95rem; color: #0f172a; }
+.layanan-card:has(input:checked) .layanan-nama { color: #576898; }
+.layanan-desc { font-size: 0.8rem; color: #94a3b8; }
+
+/* kolom alamat: tampil hanya untuk jemput / home service */
+.layanan-alamat { margin-top: 1rem; }
+.layanan-alamat[hidden] { display: none; }
+.layanan-alamat textarea { resize: vertical; min-height: 5rem; }
+.layanan-hint { margin-top: 0.4rem; font-size: 0.8rem; color: #94a3b8; }

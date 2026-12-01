@@ -93,12 +93,8 @@
                         <h2 class="summary-title">Ringkasan Belanja</h2>
 
                         <div class="summary-row">
-                            <span>Subtotal Produk</span>
-                            <span>Rp {{ number_format($subtotalProduk, 0, ',', '.') }}</span>
-                        </div>
-                        <div class="summary-row">
-                            <span>Estimasi Ongkos Kirim</span>
-                            <span>Rp {{ number_format($ongkir, 0, ',', '.') }}</span>
+                            <span>Ongkos Kirim</span>
+                            <span>Dihitung saat checkout</span>
                         </div>
 
                         <form action="{{ route('keranjang.promo') }}" method="POST" class="promo-box">
@@ -112,7 +108,7 @@
                             <span class="summary-total-value">Rp {{ number_format($total, 0, ',', '.') }}</span>
                         </div>
 
-                        <a href="#" class="btn-checkout block text-center">
+                        <a href="{{ route('checkout.index') }}" class="btn-checkout block text-center">
                             Lanjut ke Checkout
                         </a>
                     </aside>

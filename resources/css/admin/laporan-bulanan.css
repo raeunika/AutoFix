@@ -1,0 +1,162 @@
+@reference "../app.css";
+
+/* ===== Header ===== */
+.lap-head {
+    @apply flex items-start justify-between flex-wrap gap-4 mb-6;
+}
+.lap-breadcrumb {
+    @apply text-xs text-slate-500 mb-1;
+}
+.lap-breadcrumb span {
+    @apply text-[#576898] font-medium;
+}
+.lap-title {
+    @apply text-2xl font-extrabold text-slate-900;
+}
+.lap-subtitle {
+    @apply text-slate-500 text-sm mt-1;
+}
+.lap-actions {
+    @apply flex items-center gap-3 flex-wrap;
+}
+.lap-filter {
+    @apply flex items-center gap-2;
+}
+.lap-select {
+    @apply bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 focus:outline-none focus:border-[#576898];
+}
+.lap-btn {
+    @apply inline-flex items-center gap-2 bg-[#576898] text-white text-sm font-semibold px-4 py-2.5 rounded-lg hover:bg-[#495782] transition;
+}
+
+/* ===== Kartu ringkasan ===== */
+.lap-stat-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6;
+}
+.lap-stat-card {
+    @apply bg-white border border-slate-100 rounded-2xl p-6;
+}
+.lap-stat-label {
+    @apply block text-slate-500 text-sm mb-3;
+}
+.lap-stat-value {
+    @apply text-2xl font-extrabold text-slate-900;
+}
+.lap-stat-sub {
+    @apply text-xs text-slate-400 mt-1;
+}
+
+/* ===== Kartu konten ===== */
+.lap-card {
+    @apply bg-white border border-slate-100 rounded-2xl mb-6 overflow-hidden;
+}
+.lap-card-head {
+    @apply flex items-center justify-between gap-3 flex-wrap px-6 pt-6 pb-4;
+}
+.lap-card-title {
+    @apply text-base font-bold text-slate-900;
+}
+.lap-note {
+    @apply text-xs text-slate-400;
+}
+.lap-note--pad {
+    @apply px-6 pb-4 pt-2;
+}
+.lap-grid-2 {
+    @apply grid grid-cols-1 xl:grid-cols-2 gap-6;
+}
+
+/* ===== Grafik batang ===== */
+.lap-chart {
+    @apply flex items-end gap-2 px-6 pb-4 min-h-[190px];
+}
+.lap-bar-col {
+    @apply flex-1 flex flex-col items-center justify-end gap-1;
+}
+.lap-bar {
+    @apply w-full max-w-10 rounded-t-md bg-[#c9d0e4];
+}
+.lap-bar--aktif {
+    @apply bg-[#576898];
+}
+.lap-bar-val {
+    @apply text-xs font-semibold text-slate-700;
+}
+.lap-bar-label {
+    @apply text-xs text-slate-400;
+}
+
+/* ===== Tabel ===== */
+.lap-table-scroll {
+    @apply overflow-x-auto;
+}
+.lap-table {
+    @apply w-full text-sm;
+}
+.lap-table thead {
+    @apply bg-[#F8F8F5] text-slate-500 text-xs uppercase;
+}
+.lap-table th {
+    @apply text-left font-semibold px-6 py-3 whitespace-nowrap;
+}
+.lap-table td {
+    @apply px-6 py-3 border-t border-slate-100 align-middle whitespace-nowrap text-slate-800;
+}
+.lap-table tbody tr:hover {
+    @apply bg-slate-50/60;
+}
+.lap-table tfoot td {
+    @apply font-bold bg-[#F8F8F5];
+}
+.lap-right {
+    @apply text-right;
+}
+.lap-row--aktif td {
+    @apply bg-[#EEF0F8] font-semibold;
+}
+.lap-strong {
+    @apply font-semibold;
+}
+.lap-muted {
+    @apply text-slate-400;
+}
+.lap-empty {
+    @apply text-center text-slate-400 py-8;
+}
+
+/* ===== Booking per jenis layanan ===== */
+.lap-tipe-grid {
+    @apply grid grid-cols-1 md:grid-cols-3 gap-4 px-6 pb-4;
+}
+.lap-tipe-card {
+    @apply flex flex-col border border-slate-200 rounded-xl px-5 py-4;
+}
+.lap-tipe-label {
+    @apply text-sm text-slate-500;
+}
+.lap-tipe-value {
+    @apply text-2xl font-extrabold text-slate-900 mt-1;
+}
+.lap-tipe-sub {
+    @apply text-xs text-slate-400 mt-0.5;
+}
+.lap-chips {
+    @apply flex flex-wrap gap-2 px-6 pb-5;
+}
+
+/* ===== Badge status ===== */
+.lap-badge {
+    @apply inline-block px-3 py-1 rounded-full text-xs font-medium;
+}
+.lap-badge--menunggu {
+    @apply bg-amber-50 text-amber-600;
+}
+.lap-badge--diproses {
+    @apply bg-[#EEF0F8] text-[#576898];
+}
+.lap-badge--selesai {
+    @apply bg-green-50 text-green-600;
+}
+.lap-badge--dibatalkan {
+    @apply bg-red-50 text-red-600;
+}

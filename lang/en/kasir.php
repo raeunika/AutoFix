@@ -1,0 +1,36 @@
+<?php
+
+return [
+    'judul_halaman' => 'Cashier - AutoFix Admin',
+    'judul_struk' => 'Transaction Receipt - AutoFix Admin',
+    'breadcrumb' => 'Cashier',
+    'judul' => 'Cashier',
+    'subjudul' => 'Record transactions for customers buying spare parts on-site.',
+
+    'cari_placeholder' => 'Search spare part name...',
+    'stok' => 'Stock',
+    'keranjang' => 'Shopping Cart',
+    'keranjang_kosong' => 'No items in the cart yet.',
+    'nama_pembeli' => 'Buyer Name',
+    'pelanggan_umum' => 'Walk-in Customer',
+    'metode_bayar' => 'Payment Method',
+    'tunai' => 'Cash',
+    'qris' => 'QRIS',
+    'uang_dibayar' => 'Amount Paid',
+    'kembalian' => 'Change',
+    'total' => 'Total',
+    'bayar' => 'Pay',
+    'uang_kurang' => 'The amount paid is less than the total purchase.',
+    'stok_kurang' => 'Insufficient stock for :nama.',
+
+    'kasir_baru' => 'New Transaction',
+    'cetak' => 'Print Receipt',
+    'alamat_bengkel' => 'Jl. Contoh No. 123, Malang',
+    'no_transaksi' => 'Transaction No.',
+    'tanggal' => 'Date',
+    'pembeli' => 'Buyer',
+    'item' => 'Item',
+    'qty' => 'Qty',
+    'subtotal' => 'Subtotal',
+    'terima_kasih' => 'Thank you for your visit',
+];

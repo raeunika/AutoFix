@@ -164,3 +164,33 @@
 .btn-simpan-besar {
     @apply inline-flex items-center gap-2 bg-[#576898] hover:bg-[#495782] text-white font-medium px-8 py-4 rounded-xl transition;
 }
+
+.jam-input {
+    padding: 8px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8f8f5;
+    cursor: pointer;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.jam-input:hover:not(:disabled) {
+    border-color: #576898;
+}
+
+.jam-input:focus {
+    outline: none;
+    border-color: #576898;
+    box-shadow: 0 0 0 3px rgba(87, 104, 152, .15);
+}
+
+.jam-input:disabled {
+    cursor: not-allowed;
+    background: transparent;
+    border-color: transparent;
+}
+
+.status-toggle {
+    cursor: pointer;
+    user-select: none;
+}

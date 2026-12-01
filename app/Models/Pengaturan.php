@@ -6,6 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Pengaturan extends Model
 {
+    // Kalau nama tabelmu beda, ganti di sini
+    protected $table = 'pengaturans';
+
     protected $fillable = [
         'nama_bengkel',
         'telepon',
@@ -21,10 +24,10 @@ class Pengaturan extends Model
     ];
 
     protected $casts = [
-        'jam_operasional' => 'array',
-        'notif_email_booking' => 'boolean',
-        'notif_whatsapp' => 'boolean',
+        'jam_operasional'      => 'array',
+        'notif_email_booking'  => 'boolean',
+        'notif_whatsapp'       => 'boolean',
         'auto_confirm_antrean' => 'boolean',
-        'mode_maintenance' => 'boolean',
+        'mode_maintenance'     => 'boolean',
     ];
 }

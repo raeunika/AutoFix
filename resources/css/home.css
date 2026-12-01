@@ -44,6 +44,12 @@
     @apply text-slate-500 text-sm leading-relaxed;
 }
 
+.produk-image-kosong {
+    @apply w-full h-40 bg-slate-100;
+}
+.produk-kosong {
+    @apply col-span-full text-center text-slate-500 text-sm py-10;
+}
 .produk-section {
     @apply bg-[#EFF3F6] py-16;
 }
@@ -77,4 +83,34 @@
 }
 .stat-label {
     @apply text-slate-500 text-sm mt-1;
+}
+.jadwal-card {
+    @apply bg-white rounded-3xl p-8 mt-16 shadow-sm;
+}
+.jadwal-title {
+    @apply text-lg font-bold text-slate-900 mb-6;
+}
+.jadwal-table {
+    @apply w-full text-sm;
+}
+.jadwal-table thead tr {
+    @apply bg-[#F8F8F5];
+}
+.jadwal-table th {
+    @apply px-3 py-2.5 text-xs font-medium text-[#576898];
+}
+.jadwal-table tbody tr {
+    @apply border-b border-slate-100 last:border-0;
+}
+.jadwal-table td {
+    @apply px-3 py-4 text-slate-700;
+}
+.jadwal-jam {
+    @apply inline-flex items-center gap-3 text-slate-700;
+}
+.badge-buka {
+    @apply inline-block bg-green-50 text-green-600 text-xs font-medium px-3 py-1 rounded-full;
+}
+.badge-libur {
+    @apply inline-block bg-red-50 text-red-500 text-xs font-medium px-3 py-1 rounded-full;
 }

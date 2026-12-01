@@ -14,17 +14,12 @@ class ProfilController extends Controller
     {
         $user = Auth::user();
 
-        $riwayatBooking = collect([
-            (object) ['id_booking' => 'BKG-1099', 'layanan' => 'Ganti Oli Mesin Motul', 'tanggal' => '12 Jan 2026', 'status' => 'Selesai'],
-            (object) ['id_booking' => 'BKG-1102', 'layanan' => 'Tune Up Berkala + Ganti Ban', 'tanggal' => '05 Feb 2026', 'status' => 'Diproses'],
-        ]);
+        $riwayatPembelian = $user->pesanan()
+            ->with('detail')
+            ->latest()
+            ->get();
 
-        $riwayatPembelian = collect([
-            (object) ['id_order' => 'ORD-9804', 'produk' => 'Busi NGK Iridium G-Power (1x)', 'total' => 60000, 'status' => 'Selesai'],
-            (object) ['id_order' => 'ORD-9821', 'produk' => 'Oli Motul + Kampas Rem Daytona', 'total' => 230000, 'status' => 'Selesai'],
-        ]);
-
-        return view('profil', compact('user', 'riwayatBooking', 'riwayatPembelian'));
+        return view('profil', compact('user', 'riwayatPembelian'));
     }
 
     public function edit()
@@ -40,9 +35,9 @@ class ProfilController extends Controller
         $user = Auth::user();
 
         $validated = $request->validate([
-            'nama'       => 'required|string|max:255',
+            'name'       => 'required|string|max:255',
             'email'      => 'required|email|max:255|unique:users,email,' . $user->id,
-            'no_telepon' => 'nullable|string|max:20',
+            'phone' => 'nullable|string|max:20',
             'alamat'     => 'nullable|string|max:255',
         ]);
 

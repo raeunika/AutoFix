@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@reference "../app.css";
+
+.montir-table-img {
+    @apply w-12 h-12 rounded-full object-cover;
+}
+
+.alert-success {
+    @apply mt-4 px-4 py-3 rounded-lg bg-green-50 text-green-700 text-sm;
+}
+.alert-error {
+    @apply mt-4 px-4 py-3 rounded-lg bg-red-50 text-red-600 text-sm;
+}

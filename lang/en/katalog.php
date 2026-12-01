@@ -19,4 +19,6 @@ return array (
   'pagination_label' => 'Product page navigation',
   'pagination_sebelumnya' => 'Previous page',
   'pagination_berikutnya' => 'Next page',
+  'stok_habis' => 'Out of Stock',
+  'habis' => 'Sold Out',
 );

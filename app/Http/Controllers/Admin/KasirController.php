@@ -8,7 +8,6 @@ use App\Models\Produk;
 use App\Models\TransaksiKasir;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
 
 class KasirController extends Controller
 {
@@ -79,7 +78,7 @@ class KasirController extends Controller
                 'total' => $total,
                 'uang_dibayar' => $data['uang_dibayar'] ?? null,
                 'kembalian' => $kembalian,
-                'admin_id' => Auth::id(),
+                'admin_id' => auth('admin')->id(),
             ]);
 
             foreach ($detailSiap as $baris) {

@@ -8,14 +8,13 @@ use Illuminate\Support\Facades\Storage;
 
 class KeranjangController extends Controller
 {
-
     public function index()
     {
         $keranjang = session('keranjang', []);
 
         $items = collect($keranjang)
             ->map(function ($qty, $produkId) {
-                $produk = Produk::find($produkId);
+                $produk = Produk::with('kategori')->find($produkId);
 
                 if (! $produk) {
                     return null;
@@ -25,7 +24,7 @@ class KeranjangController extends Controller
                     'id'       => $produk->id,
                     'nama'     => $produk->nama,
                     'harga'    => $produk->harga,
-                    'kategori' => $produk->kategori,
+                    'kategori' => $produk->kategori?->nama,
                     'gambar'   => $produk->gambar
                         ? Storage::url($produk->gambar)
                         : asset('images/placeholder-produk.png'),
@@ -37,12 +36,10 @@ class KeranjangController extends Controller
             ->values();
 
         $subtotalProduk = $items->sum('subtotal');
-        $ongkir         = $items->isNotEmpty() ? 20000 : 0;
-        $total          = $subtotalProduk + $ongkir;
+        $total          = $subtotalProduk; // ongkir dihitung di checkout
 
-        return view('keranjang', compact('items', 'subtotalProduk', 'ongkir', 'total'));
+        return view('keranjang', compact('items', 'subtotalProduk', 'total'));
     }
-
 
     public function update(Request $request, Produk $produk)
     {
@@ -67,7 +64,6 @@ class KeranjangController extends Controller
         return back();
     }
 
-
     public function destroy(Produk $produk)
     {
         $keranjang = session('keranjang', []);
@@ -78,7 +74,6 @@ class KeranjangController extends Controller
 
         return back()->with('success', "{$produk->nama} dihapus dari keranjang.");
     }
-
 
     public function promo(Request $request)
     {

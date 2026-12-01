@@ -42,7 +42,7 @@
                             <img src="{{ $produk->gambar ? asset('storage/'.$produk->gambar) : asset('images/placeholder.png') }}" class="admin-table-img" alt="{{ $produk->nama }}">
                         </td>
                         <td>{{ $produk->nama }}</td>
-                        <td>{{ $produk->kategori }}</td>
+                        <td>{{ $produk->kategori?->nama ?? '-' }}</td>
                         <td class="admin-price">Rp {{ number_format($produk->harga, 0, ',', '.') }}</td>
                         <td>{{ $produk->stok }}</td>
                         <td>
@@ -80,7 +80,14 @@
                                 </div>
                                 <div class="mb-5">
                                     <label class="form-label">Kategori</label>
-                                    <input type="text" name="kategori" value="{{ $produk->kategori }}" class="form-input">
+                                    <select name="kategori_id" class="form-input" required>
+                                        <option value="">-- Pilih kategori --</option>
+                                        @foreach ($kategoris as $kategori)
+                                            <option value="{{ $kategori->id }}" @selected(old('kategori_id', $produk->kategori_id) == $kategori->id)>
+                                                {{ $kategori->nama }}
+                                            </option>
+                                        @endforeach
+                                    </select>
                                 </div>
                                 <div class="grid grid-cols-2 gap-4 mb-5">
                                     <div>
@@ -147,7 +154,14 @@
                 </div>
                 <div class="mb-5">
                     <label class="form-label">Kategori</label>
-                    <input type="text" name="kategori" placeholder="Oli Mesin" class="form-input">
+                    <select name="kategori_id" class="form-input" required>
+                        <option value="">-- Pilih kategori --</option>
+                        @foreach ($kategoris as $kategori)
+                            <option value="{{ $kategori->id }}" @selected(old('kategori_id', $produk->kategori_id) == $kategori->id)>
+                                {{ $kategori->nama }}
+                            </option>
+                        @endforeach
+                    </select>
                 </div>
                 <div class="grid grid-cols-2 gap-4 mb-5">
                     <div>

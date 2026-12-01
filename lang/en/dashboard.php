@@ -32,4 +32,6 @@ return array (
   'status_selesai' => 'Finished',
   'status_diproses' => 'Processed',
   'status_pending' => 'Pending',
+  'status_menunggu_pembayaran' => 'Waiting for Payment',
+  'status_dibayar'             => 'Paid',
 );

@@ -1,13 +1,13 @@
 <?php
 
 return [
-    'hero_badge' => 'TERPERCAYA & BERPENGALAMAN',
-    'hero_title' => 'Solusi Perawatan & Spare Parts Motor Terbaik',
+    'hero_badge' => 'Terpercaya & Berpengalaman',
+    'hero_title' => 'Solusi Perawatan & Suku Cadang Motor Terbaik',
     'hero_text' => 'Nikmati kemudahan merawat sepeda motor Anda dengan layanan booking servis online dan belanja suku cadang berkualitas tinggi, langsung dari rumah Anda.',
     'btn_booking' => 'Booking Servis',
     'btn_belanja' => 'Belanja Produk',
 
-    'layanan_label' => 'LAYANAN UNGGULAN KAMI',
+    'layanan_label' => 'Layanan Kami',
     'layanan_title' => 'Layanan Bengkel Profesional',
 
     'servis_rutin_title' => 'Servis Rutin',
@@ -22,11 +22,13 @@ return [
     'overhaul_text' => 'Perbaikan menyeluruh dan restorasi performa mesin motor yang aus kembali seperti standar pabrikan.',
     'penjemputan_title' => 'Penjemputan Kendaraan',
     'penjemputan_text' => 'Layanan antar jemput sepeda motor untuk Anda yang sibuk. Kendaraan kami ambil, rawat, dan kembalikan.',
+    'lihat_semua_layanan' => 'Lihat Semua Layanan',
 
-    'produk_label' => 'SUKU CADANG BERKUALITAS',
+    'produk_label' => 'Suku Cadang Berkualitas',
     'produk_title' => 'Produk Populer',
-    'lihat_semua' => 'Lihat Semua Produk',
+    'lihat_semua_produk' => 'Lihat Semua Produk',
     'tambah_keranjang' => 'Tambah Keranjang',
+    'produk_kosong' => 'Belum ada produk tersedia',
 
     'tentang_label' => 'MENGENAL AUTOFIX',
     'tentang_title' => 'Komitmen Kami: Keamanan Anda',
@@ -34,4 +36,19 @@ return [
     'stat_pelanggan' => 'Pelanggan Puas',
     'stat_pengalaman' => 'Tahun Pengalaman',
     'stat_mekanik' => 'Mekanik Profesional',
+
+    'jadwal_title'  => 'Jam Operasional Bengkel',
+    'jadwal_hari'   => 'Hari',
+    'jadwal_buka'   => 'Jam Buka',
+    'jadwal_tutup'  => 'Jam Tutup',
+    'jadwal_status' => 'Status',
+    'status_buka'   => 'Buka',
+    'status_libur'  => 'Libur',
+    'hari_senin'    => 'Senin',
+    'hari_selasa'   => 'Selasa',
+    'hari_rabu'     => 'Rabu',
+    'hari_kamis'    => 'Kamis',
+    'hari_jumat'    => 'Jumat',
+    'hari_sabtu'    => 'Sabtu',
+    'hari_minggu'   => 'Minggu',
 ];

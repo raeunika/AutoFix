@@ -23,4 +23,6 @@ return [
     'pagination_label' => 'Navigasi halaman produk',
     'pagination_sebelumnya' => 'Halaman sebelumnya',
     'pagination_berikutnya' => 'Halaman berikutnya',
+    'stok_habis' => 'Stok Habis',
+    'habis' => 'Habis',
 ];

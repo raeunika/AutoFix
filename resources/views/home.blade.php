@@ -20,8 +20,8 @@
                     {{ __('home.hero_text') }}
                 </p>
                 <div class="flex flex-wrap gap-4">
-                    <a href="#" class="btn-primary">{{ __('home.btn_booking') }}</a>
-                    <a href="#produk" class="btn-outline">{{ __('home.btn_belanja') }}</a>
+                    <a href="{{ route('booking.index') }}" class="btn-primary">{{ __('home.btn_booking') }}</a>
+                    <a href="{{ route('produk') }}" class="btn-outline">{{ __('home.btn_belanja') }}</a>
                 </div>
             </div>
             <div class="hero-image">
@@ -33,9 +33,13 @@
 
     <section id="layanan" class="layanan-section">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-14">
-                <p class="section-label">{{ __('home.layanan_label') }}</p>
-                <h2 class="section-title">{{ __('home.layanan_title') }}</h2>
+            <div class="flex items-end justify-between mb-10 flex-wrap gap-4">
+                <div>
+                    <p class="section-label">{{ __('home.layanan_label') }}</p>
+                    <h2 class="section-title">{{ __('home.layanan_title') }}</h2>
+                </div>
+                <a href="{{ route('layanan') }}"
+                    class="border border-slate-300 text-slate-700 text-sm font-medium px-5 py-2.5 rounded-lg hover:bg-white transition">{{ __('home.lihat_semua_layanan') }}</a>
             </div>
             <div class="grid md:grid-cols-3 gap-6">
                 <div class="layanan-card">
@@ -45,28 +49,13 @@
                 </div>
                 <div class="layanan-card">
                     <div class="layanan-icon"></div>
-                    <h3 class="layanan-card-title">{{ __('home.ganti_oli_title') }}</h3>
-                    <p class="layanan-card-text">{{ __('home.ganti_oli_text') }}</p>
-                </div>
-                <div class="layanan-card">
-                    <div class="layanan-icon"></div>
                     <h3 class="layanan-card-title">{{ __('home.tune_up_title') }}</h3>
                     <p class="layanan-card-text">{{ __('home.tune_up_text') }}</p>
                 </div>
                 <div class="layanan-card">
                     <div class="layanan-icon"></div>
-                    <h3 class="layanan-card-title">{{ __('home.ganti_ban_title') }}</h3>
-                    <p class="layanan-card-text">{{ __('home.ganti_ban_text') }}</p>
-                </div>
-                <div class="layanan-card">
-                    <div class="layanan-icon"></div>
-                    <h3 class="layanan-card-title">{{ __('home.overhaul_title') }}</h3>
-                    <p class="layanan-card-text">{{ __('home.overhaul_text') }}</p>
-                </div>
-                <div class="layanan-card">
-                    <div class="layanan-icon"></div>
-                    <h3 class="layanan-card-title">{{ __('home.penjemputan_title') }}</h3>
-                    <p class="layanan-card-text">{{ __('home.penjemputan_text') }}</p>
+                    <h3 class="layanan-card-title">{{ __('home.ganti_oli_title') }}</h3>
+                    <p class="layanan-card-text">{{ __('home.ganti_oli_text') }}</p>
                 </div>
             </div>
         </div>
@@ -74,85 +63,144 @@
 
     <section id="produk" class="produk-section">
         <div class="max-w-7xl mx-auto px-6">
+
             <div class="flex items-end justify-between mb-10 flex-wrap gap-4">
                 <div>
                     <p class="section-label">{{ __('home.produk_label') }}</p>
                     <h2 class="section-title">{{ __('home.produk_title') }}</h2>
                 </div>
-                <a href="{{ route('produk') }}" class="border border-slate-300 text-slate-700 text-sm font-medium px-5 py-2.5 rounded-lg hover:bg-white transition">{{ __('home.lihat_semua') }}</a>
+                <a href="{{ route('produk') }}"
+                    class="border border-slate-300 text-slate-700 text-sm font-medium px-5 py-2.5 rounded-lg hover:bg-white transition">{{ __('home.lihat_semua_produk') }}</a>
             </div>
 
             <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
-
-                <div class="produk-card">
-                    <img src="https://images.unsplash.com/photo-1635772435778-5d6cf42dc46e?w=500&q=80" class="produk-image" alt="Oli Motul">
-                    <div class="p-5">
-                        <h3 class="produk-name">Oli Motul 5100 4T 10W-40</h3>
-                        <p class="produk-price">Rp 145.000</p>
-                        <p class="produk-rating">★★★★★ <span class="text-slate-400">(128)</span></p>
-                        <button class="btn-produk">{{ __('home.tambah_keranjang') }}</button>
+                @forelse ($produks as $produk)
+                    <div class="produk-card">
+                        @if ($produk->gambar)
+                            <img src="{{ asset('storage/' . $produk->gambar) }}" class="produk-image" alt="{{ $produk->nama }}">
+                        @else
+                            <div class="produk-image-kosong"></div>
+                        @endif
+                        <div class="p-5">
+                            <h3 class="produk-name">{{ $produk->nama }}</h3>
+                            <p class="produk-price">Rp {{ number_format($produk->harga, 0, ',', '.') }}</p>
+                            <button class="btn-produk">{{ __('home.tambah_keranjang') }}</button>
+                        </div>
                     </div>
-                </div>
-
-                <div class="produk-card">
-                    <img src="https://images.unsplash.com/photo-1621361365424-06f0e1eb0eab?w=500&q=80" class="produk-image" alt="Kampas Rem">
-                    <div class="p-5">
-                        <h3 class="produk-name">Kampas Rem Daytona Lap Balap</h3>
-                        <p class="produk-price">Rp 85.000</p>
-                        <p class="produk-rating">★★★★☆ <span class="text-slate-400">(96)</span></p>
-                        <button class="btn-produk">{{ __('home.tambah_keranjang') }}</button>
-                    </div>
-                </div>
-
-                <div class="produk-card">
-                    <img src="https://images.unsplash.com/photo-1592853625597-7d17be820d18?w=500&q=80" class="produk-image" alt="Busi NGK">
-                    <div class="p-5">
-                        <h3 class="produk-name">Busi NGK Iridium G-Power</h3>
-                        <p class="produk-price">Rp 60.000</p>
-                        <p class="produk-rating">★★★★★ <span class="text-slate-400">(210)</span></p>
-                        <button class="btn-produk">{{ __('home.tambah_keranjang') }}</button>
-                    </div>
-                </div>
-
-                <div class="produk-card">
-                    <img src="https://images.unsplash.com/photo-1621963942357-587cc9d9d044?w=500&q=80" class="produk-image" alt="Ban Michelin">
-                    <div class="p-5">
-                        <h3 class="produk-name">Ban Michelin Pilot Street 90/80</h3>
-                        <p class="produk-price">Rp 450.000</p>
-                        <p class="produk-rating">★★★★☆ <span class="text-slate-400">(340)</span></p>
-                        <button class="btn-produk">{{ __('home.tambah_keranjang') }}</button>
-                    </div>
-                </div>
+                @empty
+                    <p class="produk-kosong">{{ __('home.produk_kosong') }}</p>
+                @endforelse
             </div>
+
         </div>
     </section>
 
+    {{-- tentang --}}
     <section id="tentang" class="tentang-section">
-        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-14 items-center">
-            <div class="tentang-image">
-                <img src="https://images.unsplash.com/photo-1599256621730-535171e28e50?w=900&q=80" alt="Mekanik bekerja" class="w-full h-96 object-cover">
-            </div>
-            <div>
-                <p class="section-label">{{ __('home.tentang_label') }}</p>
-                <h2 class="section-title mb-6">{{ __('home.tentang_title') }}</h2>
-                <p class="text-slate-500 leading-relaxed mb-10">
-                    {{ __('home.tentang_text') }}
-                </p>
-                <div class="grid grid-cols-3 gap-6">
-                    <div>
-                        <p class="stat-number">500+</p>
-                        <p class="stat-label">{{ __('home.stat_pelanggan') }}</p>
-                    </div>
-                    <div>
-                        <p class="stat-number">10+</p>
-                        <p class="stat-label">{{ __('home.stat_pengalaman') }}</p>
-                    </div>
-                    <div>
-                        <p class="stat-number">50+</p>
-                        <p class="stat-label">{{ __('home.stat_mekanik') }}</p>
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="grid md:grid-cols-2 gap-14 items-center">
+                <div class="tentang-image">
+                    <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Mekanik bekerja"
+                        class="w-full h-96 object-cover">
+                </div>
+                <div>
+                    <p class="section-label">{{ __('home.tentang_label') }}</p>
+                    <h2 class="section-title mb-6">{{ __('home.tentang_title') }}</h2>
+                    <p class="text-slate-500 leading-relaxed mb-10">
+                        {{ __('home.tentang_text') }}
+                    </p>
+                    <div class="grid grid-cols-3 gap-6">
+                        <div>
+                            <p class="stat-number">500+</p>
+                            <p class="stat-label">{{ __('home.stat_pelanggan') }}</p>
+                        </div>
+                        <div>
+                            <p class="stat-number">10+</p>
+                            <p class="stat-label">{{ __('home.stat_pengalaman') }}</p>
+                        </div>
+                        <div>
+                            <p class="stat-number">50+</p>
+                            <p class="stat-label">{{ __('home.stat_mekanik') }}</p>
+                        </div>
                     </div>
                 </div>
             </div>
+
+            {{-- Jam operasional --}}
+            @php
+                $urutanHari = ['senin', 'selasa', 'rabu', 'kamis', 'jumat', 'sabtu', 'minggu'];
+                $pengaturanHome = \App\Models\Pengaturan::first();
+                $jamTersimpan = $pengaturanHome?->jam_operasional ?? [];
+
+                $jadwal = [];
+                foreach ($urutanHari as $hari) {
+                    $jam = $jamTersimpan[$hari] ?? [
+                        'buka'      => $hari !== 'minggu',
+                        'jam_buka'  => '08:00',
+                        'jam_tutup' => '17:00',
+                    ];
+
+                    $jadwal[] = [
+                        'hari'  => $hari,
+                        'buka'  => $jam['jam_buka'],
+                        'tutup' => $jam['jam_tutup'],
+                        'libur' => !$jam['buka'],
+                    ];
+                }
+            @endphp
+
+            <div class="jadwal-card">
+                <h3 class="jadwal-title">{{ __('home.jadwal_title') }}</h3>
+
+                <div class="overflow-x-auto">
+                    <table class="jadwal-table">
+                        <thead>
+                            <tr>
+                                <th class="text-left">{{ __('home.jadwal_hari') }}</th>
+                                <th class="text-left">{{ __('home.jadwal_buka') }}</th>
+                                <th class="text-left">{{ __('home.jadwal_tutup') }}</th>
+                                <th class="text-right">{{ __('home.jadwal_status') }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($jadwal as $j)
+                                <tr>
+                                    <td class="font-medium">{{ __('home.hari_' . $j['hari']) }}</td>
+                                    <td>
+                                        <span class="jadwal-jam">
+                                            {{ $j['buka'] }}
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none"
+                                                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+                                            </svg>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="jadwal-jam">
+                                            {{ $j['tutup'] }}
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none"
+                                                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+                                            </svg>
+                                        </span>
+                                    </td>
+                                    <td class="text-right">
+                                        @if ($j['libur'])
+                                            <span class="badge-libur">{{ __('home.status_libur') }}</span>
+                                        @else
+                                            <span class="badge-buka">{{ __('home.status_buka') }}</span>
+                                        @endif
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
         </div>
     </section>
 

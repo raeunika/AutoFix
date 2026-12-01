@@ -3,6 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Pesanan;
+use App\Models\Produk;
+use App\Models\User;
+use App\Models\Booking;
+
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -10,89 +15,77 @@ class DashboardController extends Controller
 {
     public function index(Request $request)
     {
+// ===== Kartu ringkasan =====
+        $totalProduk = Produk::count();
+        $produkBaruMinggu = Produk::where('created_at', '>=', now()->subWeek())->count();
 
-        $totalProduk = 156;
-        $produkBaruMinggu = 3;
+        $bookingHariIni = Booking::whereDate('tanggal', today())
+        ->where('status', '!=', 'dibatalkan')
+        ->count();
 
-        $bookingHariIni = 12;
-        $bookingAntrean = 3;
+        $bookingAntrean = Booking::whereDate('tanggal', today())
+            ->where('status', 'menunggu')   // sebelumnya 'pending', padahal status di sistem kamu 'menunggu'
+            ->count();
 
-        $pendapatanBulanIni = 45500000;
-        $pendapatanYoy = 12;
+        $pendapatanBulanIni = Pesanan::where('status', 'dibayar')
+            ->whereYear('created_at', now()->year)
+            ->whereMonth('created_at', now()->month)
+            ->sum('total');
+        $pendapatanYoy = 12; // masih dummy
 
-        $pelangganBaru = 28;
+        $pelangganBaru = User::where('created_at', '>=', now()->startOfMonth())->count();
 
         $today = Carbon::now();
         $lastUpdated = Carbon::now()->subMinutes(5);
 
-        $pendapatanBulanan = collect([
-            ['label' => 'Januari', 'value' => 12.4],
-            ['label' => 'Februari', 'value' => 15.1],
-            ['label' => 'Maret', 'value' => 18.5],
-            ['label' => 'April', 'value' => 22.8],
-            ['label' => 'Mei', 'value' => 20.2],
-            ['label' => 'Juni', 'value' => 26.5],
+        // ===== Grafik pendapatan bulanan =====
+        $perBulan = Pesanan::where('status', 'dibayar')
+            ->whereYear('created_at', now()->year)
+            ->selectRaw('MONTH(created_at) as bulan, SUM(total) as jumlah')
+            ->groupBy('bulan')
+            ->pluck('jumlah', 'bulan');
+
+        $pendapatanBulanan = collect(range(1, 12))->map(fn ($m) => [
+            'label' => Carbon::create(null, $m, 1)->translatedFormat('F'),
+            'value' => round(($perBulan[$m] ?? 0) / 1000000, 1),
         ]);
 
-        $kategoriServis = collect([
-            ['label' => 'Servis Rutin', 'persen' => 35, 'color' => '#576898'],
-            ['label' => 'Ganti Oli', 'persen' => 25, 'color' => '#16a34a'],
-            ['label' => 'Tune Up', 'persen' => 15, 'color' => '#f59e0b'],
-            ['label' => 'Ganti Ban', 'persen' => 12, 'color' => '#3b82f6'],
-            ['label' => 'Lainnya', 'persen' => 13, 'color' => '#94a3b8'],
+        // ===== Pesanan terbaru =====
+        $pesananTerbaru = Pesanan::with('detail')
+            ->latest()
+            ->take(5)
+            ->get()
+            ->map(function ($p) {
+                $pertama = $p->detail->first();
+                $lainnya = $p->detail->count() - 1;
+
+                return (object) [
+                    'id_pesanan'  => $p->kode_pesanan,
+                    'pelanggan'   => $p->nama_penerima,
+                    'produk'      => $pertama
+                        ? $pertama->nama_produk . ($lainnya > 0 ? ' +' . $lainnya . ' lainnya' : '')
+                        : '-',
+                    'total_bayar' => $p->total,
+                    'status'      => $p->status,
+                ];
+            });
+
+        // booking
+        $bookingTerjadwal = Booking::with('user')
+            ->whereDate('tanggal', '>=', today())
+            ->whereIn('status', ['menunggu', 'diproses'])
+            ->orderBy('tanggal')
+            ->orderBy('waktu')
+            ->take(5)
+            ->get()
+            ->map(fn ($b) => (object) [
+                'id_booking' => $b->kode_booking,
+                'pelanggan'  => $b->user?->name ?? '-',
+                'layanan'    => $b->layanan_nama,
+                'tanggal'    => $b->tanggal,
+                'jam'        => substr(str_replace('.', ':', $b->waktu), 0, 5),
+                'status'     => $b->status,
         ]);
-
-        $pesananTerbaru = collect([
-            [
-                'id_pesanan' => 'ORD-9821',
-                'pelanggan' => 'Rian Hermawan',
-                'produk' => 'Oli Motul 5100 4T',
-                'total_bayar' => 145000,
-                'status' => 'selesai',
-            ],
-            [
-                'id_pesanan' => 'ORD-9822',
-                'pelanggan' => 'Siti Rahmawati',
-                'produk' => 'Kampas Rem Daytona',
-                'total_bayar' => 85000,
-                'status' => 'diproses',
-            ],
-            [
-                'id_pesanan' => 'ORD-9823',
-                'pelanggan' => 'Budi Prasetyo',
-                'produk' => 'Ban Michelin Pilot Street',
-                'total_bayar' => 450000,
-                'status' => 'pending',
-            ],
-        ])->map(fn ($item) => (object) $item);
-
-        $bookingTerjadwal = collect([
-            [
-                'id_booking' => 'BKG-1102',
-                'pelanggan' => 'Agus Setiawan',
-                'layanan' => 'Tune Up Berkala + Ganti Oli',
-                'tanggal' => Carbon::parse('2026-02-05'),
-                'jam' => '09:00',
-                'status' => 'diproses',
-            ],
-            [
-                'id_booking' => 'BKG-1103',
-                'pelanggan' => 'Dewi Lestari',
-                'layanan' => 'Ganti Ban Luar Belakang',
-                'tanggal' => Carbon::parse('2026-02-05'),
-                'jam' => '11:00',
-                'status' => 'selesai',
-            ],
-            [
-                'id_booking' => 'BKG-1104',
-                'pelanggan' => 'Hendra Wijaya',
-                'layanan' => 'Overhaul Mesin Utama',
-                'tanggal' => Carbon::parse('2026-02-06'),
-                'jam' => '14:00',
-                'status' => 'pending',
-            ],
-        ])->map(fn ($item) => (object) $item);
-
 
         return view('admin.dashboard', compact(
             'totalProduk',
@@ -105,7 +98,6 @@ class DashboardController extends Controller
             'today',
             'lastUpdated',
             'pendapatanBulanan',
-            'kategoriServis',
             'pesananTerbaru',
             'bookingTerjadwal',
         ));

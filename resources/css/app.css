@@ -7,3 +7,10 @@
     --font-sans: 'Montserrat', sans-serif;
     --font-heading: 'Platypi', serif;
 }
+
+html {
+    scroll-behavior: smooth;
+}
+section[id] {
+    scroll-margin-top: 4rem;
+}

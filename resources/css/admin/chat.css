@@ -1,0 +1,40 @@
+.admin-chat {
+    display: flex;
+    height: 80vh;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.admin-chat-list {
+    width: 260px;
+    border-right: 1px solid #e5e5e5;
+    overflow-y: auto;
+}
+.admin-chat-list h3 { padding: 12px 16px; font-weight: 600; }
+.admin-chat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    color: #333;
+    text-decoration: none;
+    border-bottom: 1px solid #f0f0f0;
+}
+.admin-chat-item.aktif { background: #eef2ff; }
+.badge-unread {
+    background: #ef4444;
+    color: #fff;
+    font-size: 12px;
+    padding: 0 8px;
+    border-radius: 999px;
+}
+.admin-chat-panel { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.admin-chat-panel .chat-page { max-width: none; width: 100%; height: 100%; }
+.chat-header { padding: 12px 16px; border-bottom: 1px solid #e5e5e5; }
+.kosong { margin: auto; color: #999; }
+
+@media (max-width: 768px) {
+    .admin-chat { flex-direction: column; height: auto; }
+    .admin-chat-list { width: 100%; border-right: none; border-bottom: 1px solid #e5e5e5; }
+}

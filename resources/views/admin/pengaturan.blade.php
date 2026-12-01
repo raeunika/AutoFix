@@ -37,8 +37,12 @@
 
                     <div class="profil-atas">
                         <label class="logo-box">
-                            <input type="file" name="logo" accept="image/png,image/jpeg" onchange="tampilkanNamaLogo(this)">
-                            <img src="{{ $pengaturan->logo ? asset('storage/'.$pengaturan->logo) : asset('images/placeholder.png') }}" class="logo-box-img" alt="Logo">
+                            <input type="file" name="logo" accept="image/png,image/jpeg"
+                                onchange="previewGambar(this, 'previewLogo', '.logo-box-text')">
+                            <img id="previewLogo"
+                                src="{{ $pengaturan->logo ? asset('storage/' . $pengaturan->logo) : asset('images/Logo-cropped.png') }}"
+                                class="logo-box-img" alt="Logo"
+                                style="width:100%;height:80px;object-fit:contain;">
                             <span class="logo-box-text">{{ __('pengaturan.ganti_logo') }}</span>
                         </label>
 
@@ -83,16 +87,19 @@
                         <tbody>
                             @foreach ($jamOperasional as $hari => $jam)
                                 <tr>
-                                    <td class="jam-hari">{{ __('pengaturan.hari.'.$hari) }}</td>
+                                    <td class="jam-hari">{{ __('pengaturan.hari.' . $hari) }}</td>
                                     <td>
-                                        <input type="time" name="jam[{{ $hari }}][jam_buka]" value="{{ old("jam.$hari.jam_buka", $jam['jam_buka']) }}" class="jam-input">
+                                        <input type="time" name="jam[{{ $hari }}][jam_buka]"
+                                            value="{{ old("jam.$hari.jam_buka", $jam['jam_buka']) }}" class="jam-input">
                                     </td>
                                     <td>
-                                        <input type="time" name="jam[{{ $hari }}][jam_tutup]" value="{{ old("jam.$hari.jam_tutup", $jam['jam_tutup']) }}" class="jam-input">
+                                        <input type="time" name="jam[{{ $hari }}][jam_tutup]"
+                                            value="{{ old("jam.$hari.jam_tutup", $jam['jam_tutup']) }}" class="jam-input">
                                     </td>
                                     <td class="kolom-kanan">
                                         <label class="status-toggle">
-                                            <input type="checkbox" name="jam[{{ $hari }}][buka]" value="1" @checked(session()->hasOldInput() ? old("jam.$hari.buka") : $jam['buka'])>
+                                            <input type="checkbox" name="jam[{{ $hari }}][buka]" value="1"
+                                                @checked(session()->hasOldInput() ? old("jam.$hari.buka") : $jam['buka'])>
                                             <span class="status-buka">{{ __('pengaturan.buka') }}</span>
                                             <span class="status-libur">{{ __('pengaturan.libur') }}</span>
                                         </label>
@@ -107,6 +114,26 @@
             <div class="pengaturan-kolom">
                 <section class="kartu">
                     <h2 class="kartu-judul">{{ __('pengaturan.akun_admin') }}</h2>
+
+                    {{-- Foto profil admin --}}
+                    <div class="form-group" style="display:flex;align-items:center;gap:16px;">
+                        @if ($admin->foto)
+                            <img id="previewFoto" src="{{ asset('storage/' . $admin->foto) }}"
+                                style="width:72px;height:72px;border-radius:50%;object-fit:cover;" alt="Foto admin">
+                        @else
+                            <img id="previewFoto" src="" alt="Foto admin"
+                                style="display:none;width:72px;height:72px;border-radius:50%;object-fit:cover;">
+                            <div id="inisialFoto"
+                                style="width:72px;height:72px;border-radius:50%;background:#e2e7f0;color:#576898;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;">
+                                {{ strtoupper(substr($admin->name ?? 'A', 0, 1)) }}
+                            </div>
+                        @endif
+                        <label class="form-label" style="cursor:pointer;margin:0;">
+                            <span id="teksFoto">Ganti Foto</span>
+                            <input type="file" name="foto" accept="image/png,image/jpeg" style="display:none"
+                                onchange="previewFotoAdmin(this)">
+                        </label>
+                    </div>
 
                     <div class="form-group">
                         <label class="form-label">{{ __('pengaturan.nama_admin') }}</label>
@@ -126,11 +153,13 @@
                     </div>
                     <div class="form-group">
                         <label class="form-label">{{ __('pengaturan.kata_sandi_baru') }}</label>
-                        <input type="password" name="password_baru" autocomplete="new-password" placeholder="{{ __('pengaturan.placeholder_baru') }}" class="form-input">
+                        <input type="password" name="password_baru" autocomplete="new-password"
+                            placeholder="{{ __('pengaturan.placeholder_baru') }}" class="form-input">
                     </div>
                     <div class="form-group">
                         <label class="form-label">{{ __('pengaturan.konfirmasi_kata_sandi') }}</label>
-                        <input type="password" name="password_baru_confirmation" autocomplete="new-password" placeholder="{{ __('pengaturan.placeholder_ulangi') }}" class="form-input">
+                        <input type="password" name="password_baru_confirmation" autocomplete="new-password"
+                            placeholder="{{ __('pengaturan.placeholder_ulangi') }}" class="form-input">
                     </div>
                 </section>
 
@@ -144,7 +173,8 @@
                                 <p class="toggle-deskripsi">{{ __("pengaturan.toggle.$kunci.deskripsi") }}</p>
                             </div>
                             <label class="toggle">
-                                <input type="checkbox" name="{{ $kunci }}" value="1" @checked(session()->hasOldInput() ? old($kunci) : $pengaturan->$kunci)>
+                                <input type="checkbox" name="{{ $kunci }}" value="1"
+                                    @checked(session()->hasOldInput() ? old($kunci) : $pengaturan->$kunci)>
                                 <span class="toggle-track"></span>
                             </label>
                         </div>
@@ -165,11 +195,36 @@
 
 @push('scripts')
 <script>
-    function tampilkanNamaLogo(input) {
-        const teksEl = input.parentElement.querySelector('.logo-box-text');
-        if (input.files && input.files.length > 0) {
-            teksEl.textContent = '✓ ' + input.files[0].name;
+    // Preview logo bengkel
+    function previewGambar(input, imgId, teksSelector) {
+        if (!input.files || !input.files[0]) return;
+        document.getElementById(imgId).src = URL.createObjectURL(input.files[0]);
+        if (teksSelector) {
+            input.parentElement.querySelector(teksSelector).textContent = '✓ ' + input.files[0].name;
         }
     }
+
+    // Preview foto admin
+    function previewFotoAdmin(input) {
+        if (!input.files || !input.files[0]) return;
+        const img = document.getElementById('previewFoto');
+        const inisial = document.getElementById('inisialFoto');
+        img.src = URL.createObjectURL(input.files[0]);
+        img.style.display = 'block';
+        if (inisial) inisial.style.display = 'none';
+        document.getElementById('teksFoto').textContent = '✓ ' + input.files[0].name;
+    }
+
+    // Nonaktifkan input jam kalau hari berstatus Libur
+    document.querySelectorAll('.jam-table tbody tr').forEach(row => {
+        const cek = row.querySelector('input[type=checkbox]');
+        const jam = row.querySelectorAll('input[type=time]');
+        const atur = () => jam.forEach(i => {
+            i.disabled = !cek.checked;
+            i.style.opacity = cek.checked ? 1 : .4;
+        });
+        cek.addEventListener('change', atur);
+        atur();
+    });
 </script>
 @endpush

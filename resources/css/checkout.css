@@ -1,0 +1,69 @@
+@reference "../css/app.css";
+
+.checkout-title {
+    @apply text-2xl font-bold text-slate-900 mt-8 mb-6;
+}
+
+.checkout-alert-error {
+    @apply mb-6 rounded-lg bg-red-50 border border-red-200 text-red-600 text-sm px-4 py-3;
+}
+.checkout-alert-error ul {
+    @apply list-disc pl-5 space-y-1;
+}
+
+.checkout-grid {
+    @apply grid grid-cols-1 lg:grid-cols-2 gap-6 pb-10;
+}
+
+.checkout-kartu {
+    @apply bg-white rounded-2xl border border-slate-100 p-7;
+}
+.checkout-kartu-judul {
+    @apply text-base font-bold text-slate-900 mb-5;
+}
+
+.checkout-form-group {
+    @apply mb-4;
+}
+.checkout-form-label {
+    @apply block text-sm font-medium text-slate-900 mb-2;
+}
+.checkout-form-input {
+    @apply w-full bg-[#F8F8F5] border border-slate-200 rounded-lg px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#576898];
+}
+.checkout-form-textarea {
+    @apply resize-none;
+}
+
+.checkout-daftar-item {
+    @apply flex flex-col gap-3 max-h-[280px] overflow-y-auto mb-5 pb-5 border-b border-dashed border-slate-200;
+}
+.checkout-item {
+    @apply flex items-center justify-between gap-3;
+}
+.checkout-item-info {
+    @apply flex items-center gap-2;
+}
+.checkout-item-nama {
+    @apply text-sm font-medium text-slate-800;
+}
+.checkout-item-qty {
+    @apply text-xs text-slate-400;
+}
+.checkout-item-subtotal {
+    @apply text-sm font-semibold text-slate-900;
+}
+
+.checkout-ringkasan {
+    @apply flex flex-col gap-2 mb-6;
+}
+.checkout-ringkasan-baris {
+    @apply flex justify-between text-sm text-slate-600;
+}
+.checkout-total {
+    @apply text-base font-bold text-slate-900 pt-2 border-t border-slate-100;
+}
+
+.checkout-btn-bayar {
+    @apply w-full bg-[#576898] hover:bg-[#495782] text-white font-medium py-3.5 rounded-xl transition cursor-pointer;
+}

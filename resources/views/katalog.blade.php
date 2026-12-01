@@ -136,6 +136,7 @@
                     </label>
                 </div>
 
+                {{-- produk yang stoknya ada --}}
                 <div class="grid sm:grid-cols-3 lg:grid-cols-4 gap-6">
                     @forelse ($produk as $item)
                         <div class="katalog-product-card">
@@ -165,9 +166,12 @@
                             </div>
                         </div>
                     @empty
-                        <p class="col-span-full text-center text-slate-400 py-16">
-                            {{ __('katalog.produk_kosong') }}
-                        </p>
+                        {{-- pesan kosong hanya muncul kalau produk habis pun tidak ada --}}
+                        @if ($produkHabis->isEmpty())
+                            <p class="col-span-full text-center text-slate-400 py-16">
+                                {{ __('katalog.produk_kosong') }}
+                            </p>
+                        @endif
                     @endforelse
                 </div>
 
@@ -184,6 +188,47 @@
                         <a href="#" class="pagination-link">3</a>
                         <a href="#" class="pagination-link" aria-label="{{ __('katalog.pagination_berikutnya') }}">&rsaquo;</a>
                     </nav>
+                @endif
+
+                {{-- produk yang stoknya habis (muncul di halaman terakhir saja) --}}
+                @if ($produkHabis->isNotEmpty())
+                    <div class="mt-12">
+                        <h2 class="mb-4 text-sm font-semibold tracking-wide text-slate-500 uppercase">
+                            {{ __('katalog.habis') }}
+                        </h2>
+
+                        <div class="grid sm:grid-cols-3 lg:grid-cols-4 gap-6">
+                            @foreach ($produkHabis as $item)
+                                <div class="katalog-product-card">
+                                    <a href="{{ route('produk.show', $item['id']) }}" class="relative block">
+                                        <img
+                                            src="{{ $item['gambar'] }}"
+                                            class="katalog-product-image opacity-60 grayscale"
+                                            alt="{{ $item['nama'] }}"
+                                            loading="lazy"
+                                        >
+                                        <span class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                                            <span class="flex h-20 w-20 items-center justify-center rounded-full bg-black/60 text-sm font-medium text-white">
+                                                {{ __('katalog.habis') }}
+                                            </span>
+                                        </span>
+                                    </a>
+                                    <div class="p-5">
+                                        <a href="{{ route('produk.show', $item['id']) }}">
+                                            <h3 class="katalog-product-name">{{ $item['nama'] }}</h3>
+                                        </a>
+                                        <p class="katalog-product-price">Rp {{ number_format($item['harga'], 0, ',', '.') }}</p>
+                                        <p class="katalog-product-rating">
+                                            @for ($i = 1; $i <= 5; $i++)
+                                                <span class="{{ $i <= round($item['rating']) ? 'star-filled' : 'star-empty' }}">&#9733;</span>
+                                            @endfor
+                                            <span class="text-slate-400">({{ $item['jumlah_ulasan'] }})</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
                 @endif
 
             </div>

@@ -97,19 +97,11 @@
             <div class="detail-tabs mt-14">
                 <div class="tab-nav">
                     <button type="button" class="tab-btn tab-btn-active" data-tab="deskripsi">{{ __('detail.tab_deskripsi') }}</button>
-                    <button type="button" class="tab-btn" data-tab="spesifikasi">{{ __('detail.tab_spesifikasi') }}</button>
                     <button type="button" class="tab-btn" data-tab="ulasan">{{ __('detail.tab_ulasan') }} ({{ $jumlahUlasan }})</button>
                 </div>
 
                 <div class="tab-panel" id="tab-deskripsi">
                     <p>{{ $produk->deskripsi ?? __('detail.deskripsi_lengkap_kosong') }}</p>
-                </div>
-
-                {{-- Catatan: kolom spesifikasi belum ada di tabel produk.
-                     Kalau mau tab ini benar-benar terisi, tambahkan kolom
-                     'spesifikasi' (text/json) di migration produk. --}}
-                <div class="tab-panel hidden" id="tab-spesifikasi">
-                    <p class="text-slate-400">{{ __('detail.spesifikasi_kosong') }}</p>
                 </div>
 
                 {{-- Catatan: ulasan asli butuh tabel terpisah (ulasan_produk)

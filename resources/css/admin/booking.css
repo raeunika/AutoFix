@@ -1,0 +1,385 @@
+/* --- Judul halaman --- */
+.admin-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.admin-subtitle {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-top: 0.15rem;
+}
+
+/* --- Pencarian --- */
+.admin-search {
+    width: 100%;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.85rem;
+    color: #334155;
+}
+
+.admin-search:focus {
+    outline: none;
+    border-color: #576898;
+}
+
+/* --- Tabel --- */
+.admin-table-wrap {
+    margin-top: 1.25rem;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.admin-table thead {
+    background: #f8f8f5;
+}
+
+.admin-table th {
+    text-align: left;
+    padding: 0.8rem 1rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #64748b;
+    white-space: nowrap;
+}
+
+.admin-table td {
+    padding: 0.9rem 1rem;
+    border-top: 1px solid #f1f5f9;
+    vertical-align: middle;
+    white-space: nowrap;
+    color: #0f172a;
+}
+
+.admin-table tbody tr:hover {
+    background: #fafbfc;
+}
+
+.btn-icon-edit,
+.btn-icon-delete {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font-size: 1rem;
+    opacity: 0.85;
+}
+
+.btn-icon-edit:hover,
+.btn-icon-delete:hover {
+    opacity: 1;
+}
+
+/* --- Panel samping (edit) --- */
+.panel-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.4);
+    z-index: 40;
+}
+
+.panel-box {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 26rem;
+    background: #fff;
+    padding: 1.5rem;
+    overflow-y: auto;
+    z-index: 50;
+    box-shadow: -10px 0 30px rgba(15, 23, 42, 0.12);
+}
+
+.panel-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.panel-close {
+    color: #94a3b8;
+    font-size: 1.1rem;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #334155;
+    margin-bottom: 0.35rem;
+}
+
+.form-input {
+    width: 100%;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.875rem;
+    color: #0f172a;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #576898;
+    box-shadow: 0 0 0 2px rgba(87, 104, 152, 0.2);
+}
+
+.btn-simpan,
+.btn-batal {
+    flex: 1;
+    padding: 0.6rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btn-simpan {
+    background: #576898;
+    color: #fff;
+    border: 0;
+}
+
+.btn-simpan:hover {
+    background: #495782;
+}
+
+.btn-batal {
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    background: #fff;
+}
+
+/* =====================================================
+   Tambahan untuk halaman Kelola Booking (gaya Kelola Layanan)
+   ===================================================== */
+
+/* --- Breadcrumb --- */
+.admin-breadcrumb {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.admin-breadcrumb a {
+    color: #64748b;
+}
+
+.admin-breadcrumb a:hover {
+    color: #0f172a;
+}
+
+/* --- Teks dalam tabel --- */
+.lyn-name {
+    display: block;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.lyn-sub {
+    display: block;
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-top: 0.125rem;
+}
+
+.lyn-unassigned {
+    font-weight: 600;
+    color: #dc2626;
+}
+
+.lyn-link {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #576898;
+    cursor: pointer;
+}
+
+.lyn-link:hover {
+    text-decoration: underline;
+}
+
+.lyn-link--danger {
+    color: #ef4444;
+}
+
+/* --- Kartu ringkasan --- */
+.lyn-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 640px) {
+    .lyn-stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .lyn-stat-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.lyn-stat-card {
+    background: #fff;
+    border: 1px solid #f1f5f9;
+    border-radius: 1rem;
+    padding: 1.5rem;
+}
+
+.lyn-stat-label {
+    display: block;
+    font-size: 0.875rem;
+    color: #64748b;
+    margin-bottom: 0.75rem;
+}
+
+.lyn-stat-value {
+    display: block;
+    font-size: 1.875rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+/* --- Tab --- */
+.lyn-tabs {
+    display: flex;
+    gap: 0.25rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.lyn-tab {
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #64748b;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+}
+
+.lyn-tab:hover {
+    color: #1e293b;
+}
+
+.lyn-tab--active {
+    color: #576898;
+    border-bottom-color: #576898;
+}
+
+/* --- Filter & tombol --- */
+.lyn-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.lyn-input {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    color: #334155;
+}
+
+.lyn-input:focus {
+    outline: none;
+    border-color: #576898;
+}
+
+.lyn-input--search {
+    flex: 1;
+    min-width: 220px;
+}
+
+.lyn-btn-filter {
+    background: #576898;
+    color: #fff;
+    border: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.lyn-btn-filter:hover {
+    background: #495782;
+}
+
+.lyn-btn-reset {
+    font-size: 0.875rem;
+    color: #64748b;
+    padding: 0.5rem;
+}
+
+.lyn-btn-reset:hover {
+    color: #1e293b;
+}
+
+.lyn-btn-tambah {
+    display: inline-flex;
+    align-items: center;
+    background: #576898;
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.625rem 1rem;
+    border-radius: 0.5rem;
+    transition: background 0.15s;
+}
+
+.lyn-btn-tambah:hover {
+    background: #495782;
+}
+
+/* --- Badge status --- */
+.lyn-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.lyn-badge--menunggu {
+    background: #fffbeb;
+    color: #d97706;
+}
+
+.lyn-badge--diproses {
+    background: #eef0f8;
+    color: #576898;
+}
+
+.lyn-badge--selesai {
+    background: #f0fdf4;
+    color: #16a34a;
+}
+
+.lyn-badge--dibatalkan {
+    background: #fef2f2;
+    color: #dc2626;
+}

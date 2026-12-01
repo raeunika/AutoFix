@@ -1,12 +1,13 @@
 <?php
 
 return array (
-  'hero_badge' => 'TRUSTED & EXPERIENCED',
+  'hero_badge' => 'Trusted & Experienced',
   'hero_title' => 'Best Motorcycle Maintenance & Spare Parts Solutions',
   'hero_text' => 'Enjoy the convenience of maintaining your motorbike with online service booking services and shopping for high quality spare parts, directly from your home.',
   'btn_booking' => 'Service Booking',
   'btn_belanja' => 'Shop Products',
-  'layanan_label' => 'OUR SUPERIOR SERVICE',
+
+  'layanan_label' => 'Our Services',
   'layanan_title' => 'Professional Workshop Services',
   'servis_rutin_title' => 'Routine Service',
   'servis_rutin_text' => 'Comprehensive inspection of motorbike systems to ensure excellent and safe daily performance.',
@@ -20,14 +21,33 @@ return array (
   'overhaul_text' => 'Comprehensive repair and restoration of worn motorbike engine performance back to factory standards.',
   'penjemputan_title' => 'Vehicle Pickup',
   'penjemputan_text' => 'Motorbike pick-up and drop-off service for those of you who are busy. We pick up the vehicle, maintain it and return it.',
-  'produk_label' => 'QUALITY PARTS',
+  'lihat_semua_layanan' => 'View All Services',
+
+  'produk_label' => 'Quality Parts',
   'produk_title' => 'Popular Products',
-  'lihat_semua' => 'View All Products',
+  'lihat_semua_produk' => 'View All Products',
+
   'tambah_keranjang' => 'Add Cart',
-  'tentang_label' => 'GETTING TO KNOW AUTOFIX',
+  'produk_kosong' => 'No products available yet',
+  'tentang_label' => 'Getting To Know AutoFix',
   'tentang_title' => 'Our Commitment: Your Security',
   'tentang_text' => 'AutoFix was founded to change the perception of conventional motorbike repair shops as dirty and non-transparent. We offer a modern service center, reliable certified mechanics, and guaranteed original spare parts.',
   'stat_pelanggan' => 'Satisfied Customer',
   'stat_pengalaman' => 'Years of Experience',
   'stat_mekanik' => 'Professional Mechanic',
+
+  'jadwal_title'  => 'Workshop Operating Hours',
+  'jadwal_hari'   => 'Day',
+  'jadwal_buka'   => 'Opening Time',
+  'jadwal_tutup'  => 'Closing Time',
+  'jadwal_status' => 'Status',
+  'status_buka'   => 'Open',
+  'status_libur'  => 'Closed',
+  'hari_senin'    => 'Monday',
+  'hari_selasa'   => 'Tuesday',
+  'hari_rabu'     => 'Wednesday',
+  'hari_kamis'    => 'Thursday',
+  'hari_jumat'    => 'Friday',
+  'hari_sabtu'    => 'Saturday',
+  'hari_minggu'   => 'Sunday',
 );

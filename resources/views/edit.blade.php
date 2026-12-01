@@ -10,11 +10,6 @@
 
 @php
     $user = auth()->user();
-    $initials = collect(explode(' ', trim($user->nama ?? '')))
-        ->filter()
-        ->map(fn($word) => mb_strtoupper(mb_substr($word, 0, 1)))
-        ->take(2)
-        ->implode('');
 @endphp
 
 <section class="profil-section">
@@ -35,13 +30,13 @@
             @method('PUT')
 
             <div class="photo-row">
-                @if($user->foto_url)
-                    <img class="avatar" src="{{ $user->foto_url }}" alt="Foto profil {{ $user->nama }}">
-                @else
-                    <div class="avatar avatar-initial" aria-label="Foto profil {{ $user->nama }}">
-                        {{ $initials ?: '?' }}
-                    </div>
-                @endif
+                @if($user->foto)
+                        <img class="avatar" src="{{ Storage::url($user->foto) }}" alt="Foto profil {{ $user->name }}">
+                    @else
+                        <div class="avatar avatar-initial" aria-label="Foto profil {{ $user->name }}">
+                            {{ $user->inisial }}
+                        </div>
+                    @endif
 
                 <div class="photo-actions">
                     <div class="photo-buttons">
@@ -75,8 +70,8 @@
             <div class="form-grid">
                 <div class="field">
                     <label for="nama" class="form-label">{{ __('edit.label_nama') }}</label>
-                    <input type="text" id="nama" name="nama" class="form-input" value="{{ old('nama', $user->nama) }}">
-                    @error('nama') <p class="form-error">{{ $message }}</p> @enderror
+                    <input type="text" id="nama" name="name" class="form-input" value="{{ old('name', $user->name) }}">
+                    @error('name') <p class="form-error">{{ $message }}</p> @enderror
                 </div>
                 <div class="field">
                     <label for="email" class="form-label">{{ __('edit.label_email') }}</label>
@@ -85,13 +80,8 @@
                 </div>
                 <div class="field">
                     <label for="telepon" class="form-label">{{ __('edit.label_telepon') }}</label>
-                    <input type="tel" id="telepon" name="telepon" class="form-input" value="{{ old('telepon', $user->telepon) }}">
-                    @error('telepon') <p class="form-error">{{ $message }}</p> @enderror
-                </div>
-                <div class="field">
-                    <label for="lahir" class="form-label">{{ __('edit.label_lahir') }}</label>
-                    <input type="date" id="lahir" name="tanggal_lahir" class="form-input" value="{{ old('tanggal_lahir', optional($user->tanggal_lahir)->format('Y-m-d')) }}">
-                    @error('tanggal_lahir') <p class="form-error">{{ $message }}</p> @enderror
+                    <input type="tel" id="telepon" name="phone" class="form-input" value="{{ old('phone', $user->phone) }}">
+                    @error('phone') <p class="form-error">{{ $message }}</p> @enderror
                 </div>
                 <div class="field field-full">
                     <label for="alamat" class="form-label">{{ __('edit.label_alamat') }}</label>

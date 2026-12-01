@@ -20,13 +20,13 @@
                 <div class="flex items-center gap-4">
                     <div class="profil-avatar">
                         @if ($user->foto)
-                            <img src="{{ Storage::url($user->foto) }}" alt="{{ $user->nama }}">
+                            <img src="{{ Storage::url($user->foto) }}" alt="{{ $user->name }}">
                         @else
                             <span>{{ $user->inisial }}</span>
                         @endif
                     </div>
                     <div>
-                        <h1 class="profil-name">{{ $user->nama }}</h1>
+                        <h1 class="profil-name">{{ $user->name }}</h1>
                         <p class="profil-meta">{{ $user->email }} &bull; Member sejak
                             {{ $user->created_at->translatedFormat('F Y') }}</p>
                     </div>
@@ -47,7 +47,7 @@
 
                     <div class="info-row">
                         <span class="info-label">Nama Lengkap</span>
-                        <span class="info-value">{{ $user->nama }}</span>
+                        <span class="info-value">{{ $user->name }}</span>
                     </div>
                     <div class="info-row">
                         <span class="info-label">Email</span>
@@ -55,7 +55,7 @@
                     </div>
                     <div class="info-row">
                         <span class="info-label">No. Telepon</span>
-                        <span class="info-value">{{ $user->no_telepon ?: '-' }}</span>
+                        <span class="info-value">{{ $user->phone ?: '-' }}</span>
                     </div>
                     <div class="info-row info-row-last">
                         <span class="info-label">Alamat Utama</span>
@@ -63,76 +63,40 @@
                     </div>
                 </div>
 
-                <div class="flex flex-col gap-6">
+                <!-- riwayat pembelian suku cadang -->
+                <div class="profil-card">
+                    <h2 class="profil-card-title">Riwayat Pembelian Suku Cadang</h2>
 
-                    <!-- riwayat booking servis -->
-                    <div class="profil-card">
-                        <h2 class="profil-card-title">Riwayat Booking Servis</h2>
-
-                        @if ($riwayatBooking->isEmpty())
-                            <p class="text-sm text-slate-400">Belum ada riwayat booking servis.</p>
-                        @else
-                            <div class="overflow-x-auto">
-                                <table class="riwayat-table">
-                                    <thead>
+                    @if ($riwayatPembelian->isEmpty())
+                        <p class="text-sm text-slate-400">Belum ada riwayat pembelian.</p>
+                    @else
+                        <div class="overflow-x-auto">
+                            <table class="riwayat-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID Order</th>
+                                        <th>Produk</th>
+                                        <th>Total Belanja</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($riwayatPembelian as $pesanan)
                                         <tr>
-                                            <th>ID Booking</th>
-                                            <th>Layanan</th>
-                                            <th>Tanggal</th>
-                                            <th>Status</th>
+                                            <td class="font-semibold">{{ $pesanan->kode_pesanan }}</td>
+                                            <td>{{ $pesanan->ringkasan_produk ?: '-' }}</td>
+                                            <td class="font-semibold">Rp {{ number_format($pesanan->total, 0, ',', '.') }}</td>
+                                            <td>
+                                                <span class="status-badge status-{{ \Illuminate\Support\Str::slug($pesanan->status) }}">
+                                                    {{ $pesanan->status_label }}
+                                                </span>
+                                            </td>
                                         </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach ($riwayatBooking as $booking)
-                                            <tr>
-                                                <td class="font-semibold">{{ $booking->id_booking }}</td>
-                                                <td>{{ $booking->layanan }}</td>
-                                                <td class="text-slate-400">{{ $booking->tanggal }}</td>
-                                                <td><span
-                                                        class="status-badge status-{{ \Illuminate\Support\Str::slug($booking->status) }}">{{ $booking->status }}</span>
-                                                </td>
-                                            </tr>
-                                        @endforeach
-                                    </tbody>
-                                </table>
-                            </div>
-                        @endif
-                    </div>
-
-                    <!-- riwayat pembelian suku cadang -->
-                    <div class="profil-card">
-                        <h2 class="profil-card-title">Riwayat Pembelian Suku Cadang</h2>
-
-                        @if ($riwayatPembelian->isEmpty())
-                            <p class="text-sm text-slate-400">Belum ada riwayat pembelian.</p>
-                        @else
-                            <div class="overflow-x-auto">
-                                <table class="riwayat-table">
-                                    <thead>
-                                        <tr>
-                                            <th>ID Order</th>
-                                            <th>Produk</th>
-                                            <th>Total Belanja</th>
-                                            <th>Status</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach ($riwayatPembelian as $order)
-                                            <tr>
-                                                <td class="font-semibold">{{ $order->id_order }}</td>
-                                                <td>{{ $order->produk }}</td>
-                                                <td class="font-semibold">Rp {{ number_format($order->total, 0, ',', '.') }}</td>
-                                                <td><span
-                                                        class="status-badge status-{{ \Illuminate\Support\Str::slug($order->status) }}">{{ $order->status }}</span>
-                                                </td>
-                                            </tr>
-                                        @endforeach
-                                    </tbody>
-                                </table>
-                            </div>
-                        @endif
-                    </div>
-
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    @endif
                 </div>
 
             </div>
