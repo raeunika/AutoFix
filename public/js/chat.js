@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const page  = document.querySelector('.chat-page');
+    const page = document.querySelector('.chat-page');
     if (!page) return;
 
     const body  = document.getElementById('chat-body');
@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const input = document.getElementById('chat-input');
     const csrf  = form.querySelector('input[name="_token"]').value;
 
-    const mySender = page.dataset.sender;       // 'customer' atau 'admin'
+    const mySender = page.dataset.sender;   // 'customer' atau 'admin'
     const sendUrl  = page.dataset.sendUrl;
     const fetchUrl = page.dataset.fetchUrl;
     let lastId     = parseInt(page.dataset.lastId || '0', 10);
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 body: JSON.stringify({ pesan }),
             });
 
-            if (!res.ok) throw new Error('Gagal mengirim');
+            if (!res.ok) throw new Error('Gagal mengirim pesan');
 
             tambahBubble(await res.json());
             input.value = '';
@@ -73,6 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (e) { /* abaikan, coba lagi di polling berikutnya */ }
     }
 
+    // data-last-id dan bubble awal sudah dirender server, jadi cukup scroll ke bawah
     scrollBawah();
     setInterval(ambilPesanBaru, 3000);
 });

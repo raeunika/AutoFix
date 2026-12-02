@@ -14,6 +14,7 @@ export default defineConfig({
                 'resources/css/admin/montir.css',
                 'resources/css/admin/pelanggan.css',
                 'resources/css/chat.css',
+                'resources/css/chat-widget.css',
                 'resources/js/app.js',
             ],
             refresh: true,

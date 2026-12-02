@@ -156,7 +156,6 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::get('/chat', [ChatController::class, 'customerIndex'])->name('chat.index');
     Route::post('/chat', [ChatController::class, 'customerSend'])->name('chat.send');
     Route::get('/chat/fetch', [ChatController::class, 'customerFetch'])->name('chat.fetch');
 });

@@ -41,6 +41,9 @@
                 <a href="{{ route('admin.pelanggan.index') }}"
                     class="flex items-center gap-3 px-4 py-2.5 rounded-lg {{ request()->routeIs('admin.pelanggan.*') ? 'bg-[#e2e7f0] text-[#576898] font-medium' : 'text-slate-600 hover:bg-slate-50' }}">Kelola
                     Pelanggan</a>
+                <a href="{{ route('admin.chat.index') }}"
+                    class="flex items-center gap-3 px-4 py-2.5 rounded-lg {{ request()->routeIs('admin.chat.*') ? 'bg-[#e2e7f0] text-[#576898] font-medium' : 'text-slate-600 hover:bg-slate-50' }}">
+                    Chat</a>
                 <a href="{{ route('admin.booking.index') }}"
                     class="flex items-center gap-3 px-4 py-2.5 rounded-lg {{ request()->routeIs('admin.booking.*') ? 'bg-[#e2e7f0] text-[#576898] font-medium' : 'text-slate-600 hover:bg-slate-50' }}">Kelola
                     Booking</a>

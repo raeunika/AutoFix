@@ -2,29 +2,42 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Chat;
 use App\Models\User;
+use Illuminate\Http\Request;
 
 class ChatController extends Controller
 {
+    private const ROLE = 'pelanggan';
+
     // ===== CUSTOMER =====
-    public function customerIndex()
+    public function customerFetch(Request $request)
     {
+        $this->pastikanPelanggan();
+
         $customerId = auth()->id();
 
-        $pesan = Chat::where('customer_id', $customerId)->orderBy('id')->get();
+        $pesan = Chat::where('customer_id', $customerId)
+            ->when($request->after, fn ($q, $after) => $q->where('id', '>', $after))
+            ->orderBy('id')
+            ->get();
 
-        Chat::where('customer_id', $customerId)
+        if ($request->boolean('baca')) {
+            $this->tandaiDibaca($customerId, 'admin');
+        }
+
+        $unread = Chat::where('customer_id', $customerId)
             ->where('sender', 'admin')
             ->where('is_read', false)
-            ->update(['is_read' => true]);
+            ->count();
 
-        return view('chat.index', compact('pesan'));
+        return response()->json(['pesan' => $pesan, 'unread' => $unread]);
     }
 
     public function customerSend(Request $request)
     {
+        $this->pastikanPelanggan();
+
         $request->validate(['pesan' => 'required|string|max:1000']);
 
         $chat = Chat::create([
@@ -38,26 +51,13 @@ class ChatController extends Controller
             : back();
     }
 
-    public function customerFetch(Request $request)
-    {
-        $customerId = auth()->id();
-
-        $pesan = Chat::where('customer_id', $customerId)
-            ->when($request->after, fn ($q, $after) => $q->where('id', '>', $after))
-            ->orderBy('id')
-            ->get();
-
-        Chat::where('customer_id', $customerId)
-            ->where('sender', 'admin')
-            ->where('is_read', false)
-            ->update(['is_read' => true]);
-
-        return response()->json($pesan);
-    }
-
     // ===== ADMIN =====
-    public function adminIndex(User $customer = null)
+    public function adminIndex(?User $customer = null)
     {
+        if ($customer) {
+            abort_if($customer->role !== self::ROLE, 404);
+        }
+
         $daftarPelanggan = User::whereHas('chats')
             ->withCount(['chats as unread_count' => fn ($q) =>
                 $q->where('sender', 'customer')->where('is_read', false)
@@ -70,11 +70,7 @@ class ChatController extends Controller
 
         if ($customer) {
             $pesan = Chat::where('customer_id', $customer->id)->orderBy('id')->get();
-
-            Chat::where('customer_id', $customer->id)
-                ->where('sender', 'customer')
-                ->where('is_read', false)
-                ->update(['is_read' => true]);
+            $this->tandaiDibaca($customer->id, 'customer');
         }
 
         return view('admin.chat.index', compact('daftarPelanggan', 'pesan', 'customer'));
@@ -82,6 +78,8 @@ class ChatController extends Controller
 
     public function adminSend(Request $request, User $customer)
     {
+        abort_if($customer->role !== self::ROLE, 404);
+
         $request->validate(['pesan' => 'required|string|max:1000']);
 
         $chat = Chat::create([
@@ -98,16 +96,30 @@ class ChatController extends Controller
 
     public function adminFetch(Request $request, User $customer)
     {
+        abort_if($customer->role !== self::ROLE, 404);
+
         $pesan = Chat::where('customer_id', $customer->id)
             ->when($request->after, fn ($q, $after) => $q->where('id', '>', $after))
             ->orderBy('id')
             ->get();
 
-        Chat::where('customer_id', $customer->id)
-            ->where('sender', 'customer')
-            ->where('is_read', false)
-            ->update(['is_read' => true]);
+        $this->tandaiDibaca($customer->id, 'customer');
 
         return response()->json($pesan);
+    }
+
+    // ===== HELPER =====
+    private function pastikanPelanggan(): void
+    {
+        abort_if(auth()->user()->role !== self::ROLE, 403);
+    }
+
+    // tandai pesan dari $pengirim di percakapan ini sebagai sudah dibaca
+    private function tandaiDibaca(int $customerId, string $pengirim): void
+    {
+        Chat::where('customer_id', $customerId)
+            ->where('sender', $pengirim)
+            ->where('is_read', false)
+            ->update(['is_read' => true]);
     }
 }

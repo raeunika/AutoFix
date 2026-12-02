@@ -8,6 +8,11 @@ class Chat extends Model
 {
     protected $fillable = ['customer_id', 'admin_id', 'sender', 'pesan', 'is_read'];
 
+    protected function casts(): array
+    {
+        return ['is_read' => 'boolean'];
+    }
+
     public function customer()
     {
         return $this->belongsTo(User::class, 'customer_id');
